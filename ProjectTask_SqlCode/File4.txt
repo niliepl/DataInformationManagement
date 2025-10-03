@@ -1,0 +1,30 @@
+SET PAGESIZE 50000
+SET LINESIZE 1000
+SET TRIMSPOOL ON
+SET HEADING ON
+SET FEEDBACK OFF
+
+SELECT 
+    ORD.Order_total_amount,            -- ORDER
+    COM.Company_name,                  -- COMPANY
+    OI.OrderItem_quantity,             -- ORDER_ITEM
+    DEL.Delivery_fee,                  -- DELIVERY
+    VE.Vehicle_type,                   -- VEHICLE
+    PR.Product_name,                   -- PRODUCT
+    CAT.Category_name,                 -- CATEGORY
+    PKG.Packaging_type                 -- PACKAGING
+FROM "ORDER" ORD
+JOIN COMPANY COM ON ORD.Company_id = COM.Company_id AND ORD.Company_email = COM.Company_email
+JOIN ORDER_ITEM OI ON ORD.Order_id = OI.Order_id AND ORD.Order_ref_code = OI.Order_ref_code
+JOIN DELIVERY DEL ON OI.Delivery_id = DEL.Delivery_id AND OI.Delivery_date = DEL.Delivery_date
+JOIN VEHICLE VE ON OI.Vehicle_id = VE.Vehicle_id AND OI.Vehicle_license_plate = VE.Vehicle_license_plate
+JOIN PRODUCT PR ON OI.Product_id = PR.Product_id AND OI.Product_name = PR.Product_name
+JOIN CATEGORY CAT ON PR.Category_id = CAT.Category_id AND PR.Category_name = CAT.Category_name
+JOIN PACKAGING_DELIVERY PD ON DEL.Delivery_id = PD.Delivery_id AND DEL.Delivery_date = PD.Delivery_date
+JOIN PACKAGING PKG ON PD.Packaging_id = PKG.Packaging_id AND PD.Packaging_batch_id = PKG.Packaging_batch_id
+WHERE 
+    ORD.Order_status = 'Confirmed' AND
+    COM.Company_role = 'Supplier' AND
+    CAT.Category_type = 'Liquid' AND
+    DEL.Delivery_status = 'Delivered'
+ORDER BY ORD.Order_total_amount DESC;

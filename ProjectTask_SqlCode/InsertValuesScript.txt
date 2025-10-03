@@ -1,0 +1,950 @@
+-- Insert into EMPLOYEE
+INSERT INTO EMPLOYEE VALUES ('EMP001', 'IC001', DATE '2020-01-15', 'Sales', 'Tan Wei Ming', 'tanweiming01@gmail.com');
+INSERT INTO EMPLOYEE VALUES ('EMP002', 'IC002', DATE '2021-02-10', 'Operations', 'Alicia Wong', 'aliciawong02@gmail.com');
+INSERT INTO EMPLOYEE VALUES ('EMP003', 'IC003', DATE '2022-03-20', 'HR', 'Lim Kai Xiang', 'limkaixiang03@gmail.com');
+INSERT INTO EMPLOYEE VALUES ('EMP004', 'IC004', DATE '2020-11-05', 'Logistics', 'Chloe Tan', 'chloetan04@gmail.com');
+INSERT INTO EMPLOYEE VALUES ('EMP005', 'IC005', DATE '2019-07-22', 'Finance', 'Goh Jun Hao', 'gohjh05@gmail.com');
+INSERT INTO EMPLOYEE VALUES ('EMP006', 'IC006', DATE '2023-05-01', 'IT', 'Emily Teo', 'emilyteo06@gmail.com');
+INSERT INTO EMPLOYEE VALUES ('EMP007', 'IC007', DATE '2018-08-08', 'Operations', 'Marcus Lee', 'marcuslee07@gmail.com');
+INSERT INTO EMPLOYEE VALUES ('EMP008', 'IC008', DATE '2020-09-18', 'Sales', 'Wong Pei Yi', 'wongpeiyi08@gmail.com');
+INSERT INTO EMPLOYEE VALUES ('EMP009', 'IC009', DATE '2021-10-12', 'HR', 'Amirul Shah', 'amirulshah09@gmail.com');
+INSERT INTO EMPLOYEE VALUES ('EMP010', 'IC010', DATE '2022-12-01', 'Logistics', 'Nur Aina', 'nuraina10@gmail.com');
+
+-- Insert into OWNER
+INSERT INTO OWNER VALUES ('OWN001', 'TX001', 'EMP001', 'IC001', 55, 1000000.00, 'High', 'Full', 70.00);
+INSERT INTO OWNER VALUES ('OWN002', 'TX002', 'EMP002', 'IC002', 48, 750000.00, 'Medium', 'Partial', 60.00);
+INSERT INTO OWNER VALUES ('OWN003', 'TX003', 'EMP003', 'IC003', 60, 1500000.00, 'Low', 'Full', 75.00);
+INSERT INTO OWNER VALUES ('OWN004', 'TX004', 'EMP004', 'IC004', 50, 820000.00, 'High', 'Full', 68.50);
+INSERT INTO OWNER VALUES ('OWN005', 'TX005', 'EMP005', 'IC005', 45, 680000.00, 'Medium', 'Partial', 65.00);
+INSERT INTO OWNER VALUES ('OWN006', 'TX006', 'EMP006', 'IC006', 53, 1200000.00, 'Low', 'Full', 72.00);
+INSERT INTO OWNER VALUES ('OWN007', 'TX007', 'EMP007', 'IC007', 47, 900000.00, 'High', 'Partial', 67.00);
+INSERT INTO OWNER VALUES ('OWN008', 'TX008', 'EMP008', 'IC008', 58, 1100000.00, 'Medium', 'Full', 73.00);
+INSERT INTO OWNER VALUES ('OWN009', 'TX009', 'EMP009', 'IC009', 51, 1300000.00, 'Low', 'Partial', 66.00);
+INSERT INTO OWNER VALUES ('OWN010', 'TX010', 'EMP010', 'IC010', 49, 950000.00, 'Medium', 'Full', 69.50);
+
+-- Insert into STAFF
+INSERT INTO STAFF VALUES ('STF001', '0123456789', 'EMP001', 'IC001', 'Admin', 'Filing, documentation', 'None', 'KL Sentral, KL', 'Active', 3200.00);
+INSERT INTO STAFF VALUES ('STF002', '0112233445', 'EMP002', 'IC002', 'Warehouse', 'Inventory management', 'Asthma', 'Taman Desa, KL', 'Active', 2800.00);
+INSERT INTO STAFF VALUES ('STF003', '0169988776', 'EMP003', 'IC003', 'Technician', 'Machine maintenance', 'None', 'Puchong, Selangor', 'Active', 3500.00);
+INSERT INTO STAFF VALUES ('STF004', '0198877665', 'EMP004', 'IC004', 'Dispatcher', 'Outbound delivery coordination', 'High BP', 'Shah Alam, Selangor', 'On Leave', 3100.00);
+INSERT INTO STAFF VALUES ('STF005', '0181234567', 'EMP005', 'IC005', 'Sales', 'Customer acquisition', 'None', 'Ipoh, Perak', 'Active', 4000.00);
+INSERT INTO STAFF VALUES ('STF006', '0172345678', 'EMP006', 'IC006', 'HR Assistant', 'Recruitment and training', 'Migraine', 'Seremban, Negeri Sembilan', 'Active', 3300.00);
+INSERT INTO STAFF VALUES ('STF007', '0129988776', 'EMP007', 'IC007', 'IT Support', 'Tech troubleshooting', 'None', 'Melaka Raya, Melaka', 'Active', 3700.00);
+INSERT INTO STAFF VALUES ('STF008', '0145566778', 'EMP008', 'IC008', 'Finance Exec', 'Budget control', 'Diabetes', 'Georgetown, Penang', 'Active', 3900.00);
+INSERT INTO STAFF VALUES ('STF009', '0134455667', 'EMP009', 'IC009', 'Cleaner', 'General housekeeping', 'None', 'Skudai, Johor', 'Active', 2300.00);
+INSERT INTO STAFF VALUES ('STF010', '0101122334', 'EMP010', 'IC010', 'Security', 'Night shift security', 'Joint pain', 'Klang, Selangor', 'On Leave', 2500.00);
+
+-- Insert into VEHICLE
+INSERT INTO VEHICLE VALUES (
+  'V001', 'BLM1234', 'Truck', 'REG001', 'Sunny Traders',
+  DATE '2025-03-31', DATE '2024-06-20', 'Active',
+  '2024-07 Schedule A', 2000.00
+);
+
+INSERT INTO VEHICLE VALUES (
+  'V002', 'WXY4567', 'Van', 'REG002', 'TasteKing',
+  DATE '2025-05-15', DATE '2024-06-10', 'Active',
+  '2024-07 Schedule A', 1500.00
+);
+
+INSERT INTO VEHICLE VALUES (
+  'V003', 'KLM9876', 'Lorry', 'REG003', 'HotFlame',
+  DATE '2025-04-10', DATE '2024-06-14', 'Active',
+  '2024-07 Schedule B', 3000.00
+);
+
+INSERT INTO VEHICLE VALUES (
+  'V004', 'DEF5555', 'Truck', 'REG004', 'BBQ Mate',
+  DATE '2025-06-05', DATE '2024-06-10', 'Active',
+  '2024-07 Schedule C', 2500.00
+);
+
+INSERT INTO VEHICLE VALUES (
+  'V005', 'QWE1234', 'Van', 'REG005', 'SpicyTrade',
+  DATE '2025-01-30', DATE '2024-06-18', 'Active',
+  '2024-07 Schedule B', 1800.00
+);
+
+INSERT INTO VEHICLE VALUES (
+  'V006', 'TYU7890', 'Truck', 'REG006', 'StreetBlend',
+  DATE '2025-02-28', DATE '2024-06-25', 'Active',
+  '2024-07 Schedule C', 2200.00
+);
+
+INSERT INTO VEHICLE VALUES (
+  'V007', 'HJK2345', 'Lorry', 'REG007', 'Royal Sauce',
+  DATE '2025-07-01', DATE '2024-06-11', 'Active',
+  '2024-07 Schedule C', 2700.00
+);
+
+INSERT INTO VEHICLE VALUES (
+  'V008', 'ZXC0987', 'Van', 'REG008', 'ZestyCo',
+  DATE '2025-08-20', DATE '2024-06-13', 'Active',
+  '2024-07 Schedule B', 1600.00
+);
+
+INSERT INTO VEHICLE VALUES (
+  'V009', 'UIO8765', 'Truck', 'REG009', 'FusionSauce',
+  DATE '2025-03-15', DATE '2024-06-19', 'Active',
+  '2024-07 Schedule C', 2300.00
+);
+
+INSERT INTO VEHICLE VALUES (
+  'V010', 'RTY5432', 'Lorry', 'REG010', 'SweetTamarind',
+  DATE '2025-05-25', DATE '2024-06-17', 'Active',
+  '2024-07 Schedule A', 2600.00
+);
+
+-- Insert into PACKAGING
+INSERT INTO PACKAGING VALUES ('PKG001', 'B001', DATE '2024-06-25', 20.50, 'Glass', 100.00, 'Well-sealed', 'Yes', '10x10x15 cm', 'Ready');
+INSERT INTO PACKAGING VALUES ('PKG002', 'B002', DATE '2024-06-25', 15.00, 'Plastic', 80.00, 'Light batch', 'No', '8x8x12 cm', 'Ready');
+INSERT INTO PACKAGING VALUES ('PKG003', 'B003', DATE '2024-06-25', 22.75, 'Tetra Pak', 120.00, 'Sealed properly', 'No', '9x9x14 cm', 'Ready');
+INSERT INTO PACKAGING VALUES ('PKG004', 'B004', DATE '2024-06-25', 18.20, 'Glass', 90.00, 'Fragile', 'Yes', '10x10x15 cm', 'Ready');
+INSERT INTO PACKAGING VALUES ('PKG005', 'B005', DATE '2024-06-25', 25.30, 'Plastic', 110.00, 'Durable wrap', 'No', '9x9x14 cm', 'Ready');
+INSERT INTO PACKAGING VALUES ('PKG006', 'B006', DATE '2024-06-25', 16.40, 'Plastic', 85.00, 'Compact', 'No', '8x8x12 cm', 'Ready');
+INSERT INTO PACKAGING VALUES ('PKG007', 'B007', DATE '2024-06-25', 26.50, 'Plastic', 95.00, 'Tight seal', 'No', '10x10x15 cm', 'Ready');
+INSERT INTO PACKAGING VALUES ('PKG008', 'B008', DATE '2024-06-25', 17.80, 'Plastic', 75.00, 'Standard', 'No', '8x8x12 cm', 'Ready');
+INSERT INTO PACKAGING VALUES ('PKG009', 'B009', DATE '2024-06-25', 19.00, 'Tetra Pak', 105.00, 'Triple seal', 'No', '9x9x14 cm', 'Ready');
+INSERT INTO PACKAGING VALUES ('PKG010', 'B010', DATE '2024-06-25', 23.50, 'Glass', 115.00, 'Bubble wrapped', 'Yes', '10x10x15 cm', 'Ready');
+
+-- Insert into CATEGORY
+INSERT INTO CATEGORY VALUES (
+  'CAT001', 'Hot Sauce', 'Spicy chili-based sauces', 6.00, 80, 1,
+  'Liquid', 'No', 'Active', 'Cool and dry'
+);
+
+INSERT INTO CATEGORY VALUES (
+  'CAT002', 'Soy Products', 'Soy-based condiments', 5.00, 70, 2,
+  'Liquid', 'No', 'Active', 'Room temperature'
+);
+
+INSERT INTO CATEGORY VALUES (
+  'CAT003', 'Curry Paste', 'Rich aromatic pastes', 4.50, 65, 3,
+  'Semi-solid', 'Yes', 'Active', 'Refrigerated after opening'
+);
+
+INSERT INTO CATEGORY VALUES (
+  'CAT004', 'BBQ Collection', 'Smoked sauce range', 6.00, 75, 4,
+  'Liquid', 'No', 'Active', 'Cool area'
+);
+
+INSERT INTO CATEGORY VALUES (
+  'CAT005', 'Tomato Base', 'Tomato-based sauces', 5.00, 60, 5,
+  'Liquid', 'No', 'Active', 'Ambient storage'
+);
+
+INSERT INTO CATEGORY VALUES (
+  'CAT006', 'Sweet Sauces', 'Kid-friendly sauces', 4.00, 55, 6,
+  'Liquid', 'No', 'Active', 'Dry and ventilated'
+);
+
+INSERT INTO CATEGORY VALUES (
+  'CAT007', 'Pepper Sauces', 'Strong pepper notes', 6.50, 70, 7,
+  'Liquid', 'No', 'Active', 'Dry shelf'
+);
+
+INSERT INTO CATEGORY VALUES (
+  'CAT008', 'Satay', 'Peanut-based sauces', 5.50, 68, 8,
+  'Semi-solid', 'Yes', 'Active', 'Refrigerated'
+);
+
+INSERT INTO CATEGORY VALUES (
+  'CAT009', 'Thai Collection', 'Sweet and spicy Thai sauces', 6.00, 72, 9,
+  'Liquid', 'No', 'Active', 'Cool and dark'
+);
+
+INSERT INTO CATEGORY VALUES (
+  'CAT010', 'Fusion Blends', 'Mixed ingredient sauces', 5.75, 63, 10,
+  'Liquid', 'No', 'Active', 'General pantry'
+);
+
+-- Insert into PAYSLIP
+INSERT INTO PAYSLIP VALUES ('PAY001', 'EPF001', 'EMP001', 'IC001', 'tanweiming01@gmail.com', '111111-01', 150.00, 200.00, DATE '2024-06-30', 50.00, 3200.00, 'Maybank');
+INSERT INTO PAYSLIP VALUES ('PAY002', 'EPF002', 'EMP002', 'IC002', 'aliciawong02@gmail.com', '111111-02', 100.00, 250.00, DATE '2024-06-30', 80.00, 3000.00, 'CIMB');
+INSERT INTO PAYSLIP VALUES ('PAY003', 'EPF003', 'EMP003', 'IC003', 'limkaixiang03@gmail.com', '111111-03', 180.00, 220.00, DATE '2024-06-30', 40.00, 3100.00, 'RHB');
+INSERT INTO PAYSLIP VALUES ('PAY004', 'EPF004', 'EMP004', 'IC004', 'chloetan04@gmail.com', '111111-04', 120.00, 150.00, DATE '2024-06-30', 30.00, 2900.00, 'Public Bank');
+INSERT INTO PAYSLIP VALUES ('PAY005', 'EPF005', 'EMP005', 'IC005', 'gohjh05@gmail.com', '111111-05', 160.00, 180.00, DATE '2024-06-30', 60.00, 3300.00, 'Maybank');
+INSERT INTO PAYSLIP VALUES ('PAY006', 'EPF006', 'EMP006', 'IC006', 'emilyteo06@gmail.com', '111111-06', 90.00, 120.00, DATE '2024-06-30', 20.00, 3000.00, 'CIMB');
+INSERT INTO PAYSLIP VALUES ('PAY007', 'EPF007', 'EMP007', 'IC007', 'marcuslee07@gmail.com', '111111-07', 140.00, 210.00, DATE '2024-06-30', 70.00, 3400.00, 'RHB');
+INSERT INTO PAYSLIP VALUES ('PAY008', 'EPF008', 'EMP008', 'IC008', 'wongpeiyi08@gmail.com', '111111-08', 110.00, 190.00, DATE '2024-06-30', 90.00, 3150.00, 'Public Bank');
+INSERT INTO PAYSLIP VALUES ('PAY009', 'EPF009', 'EMP009', 'IC009', 'amirulshah09@gmail.com', '111111-09', 130.00, 160.00, DATE '2024-06-30', 55.00, 3050.00, 'Maybank');
+INSERT INTO PAYSLIP VALUES ('PAY010', 'EPF010', 'EMP010', 'IC010', 'nuraina10@gmail.com', '111111-10', 125.00, 180.00, DATE '2024-06-30', 65.00, 3200.00, 'CIMB');
+
+-- Insert into EMPLOYEE_LEAVE_RECORD
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV001', DATE '2024-01-05', 'EMP001', 'IC001', 'PAY001', 'EPF001', 'Sales', 'Medical leave', DATE '2024-01-06', 2.0, DATE '2024-01-05', DATE '2024-01-06', 10.00, 'Approved');
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV002', DATE '2024-02-10', 'EMP002', 'IC002', 'PAY002', 'EPF002', 'Operations', 'Family emergency', DATE '2024-02-11', 1.0, DATE '2024-02-10', DATE '2024-02-10', 8.00, 'Approved');
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV003', DATE '2024-03-15', 'EMP003', 'IC003', 'PAY003', 'EPF003', 'HR', 'Sick leave', DATE '2024-03-16', 1.0, DATE '2024-03-15', DATE '2024-03-15', 9.00, 'Approved');
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV004', DATE '2024-04-20', 'EMP004', 'IC004', 'PAY004', 'EPF004', 'Logistics', 'Vacation', DATE '2024-04-21', 3.0, DATE '2024-04-20', DATE '2024-04-22', 6.00, 'Approved');
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV005', DATE '2024-05-10', 'EMP005', 'IC005', 'PAY005', 'EPF005', 'Finance', 'Personal matter', DATE '2024-05-11', 0.0, DATE '2024-05-10', DATE '2024-05-10', 7.50, 'Pending');
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV006', DATE '2024-06-01', 'EMP006', 'IC006', 'PAY006', 'EPF006', 'IT', 'Medical checkup', DATE '2024-06-02', 1.0, DATE '2024-06-01', DATE '2024-06-01', 8.50, 'Approved');
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV007', DATE '2024-06-15', 'EMP007', 'IC007', 'PAY007', 'EPF007', 'Operations', 'Emergency', DATE '2024-06-16', 1.5, DATE '2024-06-15', DATE '2024-06-16', 7.00, 'Approved');
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV008', DATE '2024-07-01', 'EMP008', 'IC008', 'PAY008', 'EPF008', 'Sales', 'Vacation', DATE '2024-07-02', 3.0, DATE '2024-07-01', DATE '2024-07-03', 4.00, 'Approved');
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV009', DATE '2024-07-10', 'EMP009', 'IC009', 'PAY009', 'EPF009', 'HR', 'Family emergency', DATE '2024-07-11', 2.0, DATE '2024-07-10', DATE '2024-07-11', 6.00, 'Approved');
+INSERT INTO EMPLOYEE_LEAVE_RECORD VALUES ('LV010', DATE '2024-07-15', 'EMP010', 'IC010', 'PAY010', 'EPF010', 'Logistics', 'Medical leave', NULL, NULL, DATE '2024-07-15', DATE '2024-07-15', 5.50, 'Pending');
+
+-- Insert into ATTENDANCE
+INSERT INTO ATTENDANCE VALUES ('ATD001', 'QR001', 'EMP001', 'IC001', 'PAY001', 'EPF001', DATE '2024-06-01', TO_TIMESTAMP('08:45:00', 'HH24:MI:SS'), TO_TIMESTAMP('17:45:00', 'HH24:MI:SS'), 'Present', 'Regular', 'Normal workday', 'Valid', 'QR Code');
+INSERT INTO ATTENDANCE VALUES ('ATD002', 'QR002', 'EMP002', 'IC002', 'PAY002', 'EPF002', DATE '2024-06-01', TO_TIMESTAMP('09:00:00', 'HH24:MI:SS'), TO_TIMESTAMP('18:00:00', 'HH24:MI:SS'), 'Present', 'Regular', 'Normal workday', 'Valid', 'QR Code');
+INSERT INTO ATTENDANCE VALUES ('ATD003', 'QR003', 'EMP003', 'IC003', 'PAY003', 'EPF003', DATE '2024-06-01', TO_TIMESTAMP('09:15:00', 'HH24:MI:SS'), TO_TIMESTAMP('18:15:00', 'HH24:MI:SS'), 'Present', 'Regular', 'Late check-in', 'Valid', 'QR Code');
+INSERT INTO ATTENDANCE VALUES ('ATD004', 'QR004', 'EMP004', 'IC004', 'PAY004', 'EPF004', DATE '2024-06-01', NULL, NULL, 'Absent', 'Leave', 'On approved leave', 'Valid', 'Manual');
+INSERT INTO ATTENDANCE VALUES ('ATD005', 'QR005', 'EMP005', 'IC005', 'PAY005', 'EPF005', DATE '2024-06-01', TO_TIMESTAMP('08:30:00', 'HH24:MI:SS'), TO_TIMESTAMP('17:30:00', 'HH24:MI:SS'), 'Present', 'Regular', 'Full day', 'Valid', 'QR Code');
+INSERT INTO ATTENDANCE VALUES ('ATD006', 'QR006', 'EMP006', 'IC006', 'PAY006', 'EPF006', DATE '2024-06-01', TO_TIMESTAMP('08:55:00', 'HH24:MI:SS'), TO_TIMESTAMP('17:55:00', 'HH24:MI:SS'), 'Present', 'Regular', 'Normal workday', 'Valid', 'QR Code');
+INSERT INTO ATTENDANCE VALUES ('ATD007', 'QR007', 'EMP007', 'IC007', 'PAY007', 'EPF007', DATE '2024-06-01', TO_TIMESTAMP('09:10:00', 'HH24:MI:SS'), TO_TIMESTAMP('18:00:00', 'HH24:MI:SS'), 'Late', 'Regular', 'Late by 10 min', 'Valid', 'QR Code');
+INSERT INTO ATTENDANCE VALUES ('ATD008', 'QR008', 'EMP008', 'IC008', 'PAY008', 'EPF008', DATE '2024-06-01', TO_TIMESTAMP('08:50:00', 'HH24:MI:SS'), TO_TIMESTAMP('17:50:00', 'HH24:MI:SS'), 'Present', 'Regular', 'On-time', 'Valid', 'QR Code');
+INSERT INTO ATTENDANCE VALUES ('ATD009', 'QR009', 'EMP009', 'IC009', 'PAY009', 'EPF009', DATE '2024-06-01', TO_TIMESTAMP('08:40:00', 'HH24:MI:SS'), TO_TIMESTAMP('17:40:00', 'HH24:MI:SS'), 'Present', 'Regular', 'Early check-in', 'Valid', 'QR Code');
+INSERT INTO ATTENDANCE VALUES ('ATD010', 'QR010', 'EMP010', 'IC010', 'PAY010', 'EPF010', DATE '2024-06-01', NULL, NULL, 'Absent', 'Leave', 'Medical Leave', 'Valid', 'Manual');
+
+
+-- Insert into EMPLOYEE_TASK_ASSIGNMENT
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T001', 'Stock Audit', DATE '2024-06-01', 'Audit warehouse stock', DATE '2024-06-05', 'Sales', DATE '2024-06-04', 'Morning', 'High', 'None');
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T002', 'Packing', DATE '2024-06-03', 'Pack customer orders for delivery', DATE '2024-06-06', 'Logistics', DATE '2024-06-05', 'Evening', 'Medium', 'Damaged box');
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T003', 'Invoice Review', DATE '2024-06-02', 'Verify monthly invoices', DATE '2024-06-03', 'Finance', DATE '2024-06-03', 'Morning', 'Low', 'None');
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T004', 'Quality Check', DATE '2024-06-04', 'Check product quality', DATE '2024-06-07', 'Operations', DATE '2024-06-07', 'Night', 'High', 'Missing label');
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T005', 'Warehouse Reorg', DATE '2024-06-05', 'Reorganize warehouse layout', DATE '2024-06-10', 'Logistics', NULL, 'Morning', 'High', 'Ongoing');
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T006', 'Interview Prep', DATE '2024-06-06', 'Prepare interview documents', DATE '2024-06-08', 'HR', DATE '2024-06-08', 'Morning', 'Medium', 'None');
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T007', 'IT Upgrade', DATE '2024-06-07', 'Upgrade internal systems', DATE '2024-06-09', 'IT', NULL, 'Evening', 'High', 'Power outage');
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T008', 'Promo Plan', DATE '2024-06-08', 'Design new promotion plan', DATE '2024-06-12', 'Sales', NULL, 'Morning', 'Medium', 'Delay due to artwork');
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T009', 'Payroll Review', DATE '2024-06-01', 'Review payroll entries', DATE '2024-06-05', 'Finance', DATE '2024-06-04', 'Evening', 'High', 'None');
+INSERT INTO EMPLOYEE_TASK_ASSIGNMENT VALUES ('T010', 'Delivery Route Plan', DATE '2024-06-09', 'Plan delivery routes', DATE '2024-06-11', 'Logistics', DATE '2024-06-11', 'Night', 'Low', 'None');
+
+-- Insert into COMPANY
+INSERT INTO COMPANY VALUES ('C001', 'sunnytraders@gmail.com', '0112223344', 'Johor Bahru, Johor', 'Sunny Traders', 'Supplier', 'Mr. Tey', 120000.00);
+INSERT INTO COMPANY VALUES ('C002', 'tasteking@gmail.com', '0113344556', 'Kajang, Selangor', 'TasteKing Sdn Bhd', 'Customer', 'Ms. Ng', 50000.00);
+INSERT INTO COMPANY VALUES ('C003', 'hotflame@gmail.com', '0123456789', 'Ipoh, Perak', 'HotFlame', 'Customer', 'Mr. Goh', 30500.00);
+INSERT INTO COMPANY VALUES ('C004', 'yumfood@gmail.com', '0132223334', 'Melaka City, Melaka', 'YumFood Sdn Bhd', 'Supplier', 'Ms. Nurul', 80000.00);
+INSERT INTO COMPANY VALUES ('C005', 'masterblend@gmail.com', '0199988776', 'Penang Island, Penang', 'MasterBlend', 'Customer', 'Mr. Chong', 45000.00);
+INSERT INTO COMPANY VALUES ('C006', 'bbqmate@gmail.com', '0181122334', 'Klang, Selangor', 'BBQ Mate', 'Supplier', 'Mr. Zain', 150000.00);
+INSERT INTO COMPANY VALUES ('C007', 'royalsauce@gmail.com', '0172233445', 'Seremban, Negeri Sembilan', 'Royal Sauce', 'Customer', 'Ms. Farah', 65000.00);
+INSERT INTO COMPANY VALUES ('C008', 'streetblend@gmail.com', '0143344556', 'Kota Kinabalu, Sabah', 'StreetBlend', 'Supplier', 'Mr. Heng', 70000.00);
+INSERT INTO COMPANY VALUES ('C009', 'zestyco@gmail.com', '0125566778', 'Miri, Sarawak', 'ZestyCo', 'Supplier', 'Mr. Loh', 82000.00);
+INSERT INTO COMPANY VALUES ('C010', 'spicytrade@gmail.com', '0117788990', 'Alor Setar, Kedah', 'SpicyTrade', 'Customer', 'Mr. Kevin', 47000.00);
+
+-- Insert into CUSTOMER
+INSERT INTO CUSTOMER VALUES ('CU001', 'REF001', 'C002', 'tasteking@gmail.com', 'TasteKing Sdn Bhd', 'Kajang, Selangor', 'Selangor', 'Corporate');
+INSERT INTO CUSTOMER VALUES ('CU002', 'REF002', 'C003', 'hotflame@gmail.com', 'HotFlame', 'Ipoh, Perak', 'Perak', 'Retail');
+INSERT INTO CUSTOMER VALUES ('CU003', 'REF003', 'C005', 'masterblend@gmail.com', 'MasterBlend', 'Penang Island, Penang', 'Penang', 'Retail');
+INSERT INTO CUSTOMER VALUES ('CU004', 'REF004', 'C007', 'royalsauce@gmail.com', 'Royal Sauce', 'Seremban, Negeri Sembilan', 'Negeri Sembilan', 'Corporate');
+INSERT INTO CUSTOMER VALUES ('CU005', 'REF005', 'C010', 'spicytrade@gmail.com', 'SpicyTrade', 'Alor Setar, Kedah', 'Kedah', 'Retail');
+INSERT INTO CUSTOMER VALUES ('CU006', 'REF006', 'C001', 'sunnytraders@gmail.com', 'ZestyDelight', 'Kuantan, Pahang', 'Pahang', 'Retail');
+INSERT INTO CUSTOMER VALUES ('CU007', 'REF007', 'C004', 'yumfood@gmail.com', 'FlavorGo', 'Kota Bharu, Kelantan', 'Kelantan', 'Corporate');
+INSERT INTO CUSTOMER VALUES ('CU008', 'REF008', 'C006', 'bbqmate@gmail.com', 'FusionSauce', 'Shah Alam, Selangor', 'Selangor', 'Corporate');
+INSERT INTO CUSTOMER VALUES ('CU009', 'REF009', 'C008', 'streetblend@gmail.com', 'ChiliNation', 'George Town, Penang', 'Penang', 'Retail');
+INSERT INTO CUSTOMER VALUES ('CU010', 'REF010', 'C009', 'zestyco@gmail.com', 'SweetTamarind Co.', 'Johor Bahru, Johor', 'Johor', 'Corporate');
+
+-- INSERT into SUPPLIER
+INSERT INTO SUPPLIER VALUES ('SUP001', 'REG001', 'C001', 'sunnytraders@gmail.com', 100, '30 days', 'Maybank', '160001');
+INSERT INTO SUPPLIER VALUES ('SUP002', 'REG002', 'C004', 'yumfood@gmail.com', 200, '60 days', 'CIMB', '160002');
+INSERT INTO SUPPLIER VALUES ('SUP003', 'REG003', 'C006', 'bbqmate@gmail.com', 150, '30 days', 'RHB', '160003');
+INSERT INTO SUPPLIER VALUES ('SUP004', 'REG004', 'C008', 'streetblend@gmail.com', 300, '45 days', 'Public Bank', '160004');
+INSERT INTO SUPPLIER VALUES ('SUP005', 'REG005', 'C009', 'zestyco@gmail.com', 120, '30 days', 'CIMB', '160005');
+INSERT INTO SUPPLIER VALUES ('SUP006', 'REG006', 'C002', 'tasteking@gmail.com', 180, '60 days', 'Maybank', '160006');
+INSERT INTO SUPPLIER VALUES ('SUP007', 'REG007', 'C003', 'hotflame@gmail.com', 250, '90 days', 'RHB', '160007');
+INSERT INTO SUPPLIER VALUES ('SUP008', 'REG008', 'C005', 'masterblend@gmail.com', 130, '30 days', 'Public Bank', '160008');
+INSERT INTO SUPPLIER VALUES ('SUP009', 'REG009', 'C007', 'royalsauce@gmail.com', 170, '30 days', 'CIMB', '160009');
+INSERT INTO SUPPLIER VALUES ('SUP010', 'REG010', 'C010', 'spicytrade@gmail.com', 190, '60 days', 'Maybank', '160010');
+
+-- Insert into ORDER
+INSERT INTO "ORDER" VALUES ('ORD001', 'REFORD001', 'C002', 'tasteking@gmail.com', 'T001', 'Stock Audit', DATE '2024-07-01', 1200.00, 'Confirmed', 'In-house Logistics', 'Kajang', 'Paid', 120, 'InHouse Delivery');
+INSERT INTO "ORDER" VALUES ('ORD002', 'REFORD002', 'C003', 'hotflame@gmail.com', 'T002', 'Packing', DATE '2024-07-01', 800.00, 'Shipped', 'In-house Logistics', 'Ipoh', 'Pending', 80, 'InHouse Delivery');
+INSERT INTO "ORDER" VALUES ('ORD003', 'REFORD003', 'C005', 'masterblend@gmail.com', 'T003', 'Invoice Review', DATE '2024-07-01', 950.00, 'Delivered', 'DHL', 'Penang', 'Paid', 95, 'DHL Malaysia');
+INSERT INTO "ORDER" VALUES ('ORD004', 'REFORD004', 'C007', 'royalsauce@gmail.com', 'T004', 'Quality Check', DATE '2024-07-01', 670.00, 'Pending', 'In-house Logistics', 'Seremban', 'Unpaid', 67, 'InHouse Delivery');
+INSERT INTO "ORDER" VALUES ('ORD005', 'REFORD005', 'C010', 'spicytrade@gmail.com', 'T005', 'Warehouse Reorg', DATE '2024-07-01', 730.00, 'Confirmed', 'In-house Logistics', 'Alor Setar', 'Paid', 73, 'InHouse Delivery');
+INSERT INTO "ORDER" VALUES ('ORD006', 'REFORD006', 'C001', 'sunnytraders@gmail.com', 'T006', 'Interview Prep', DATE '2024-07-01', 1440.00, 'Confirmed', 'DHL', 'Johor Bahru', 'Paid', 144, 'DHL Malaysia');
+INSERT INTO "ORDER" VALUES ('ORD007', 'REFORD007', 'C004', 'yumfood@gmail.com', 'T007', 'IT Upgrade', DATE '2024-07-01', 1590.00, 'Shipped', 'In-house Logistics', 'Melaka City', 'Pending', 159, 'InHouse Delivery');
+INSERT INTO "ORDER" VALUES ('ORD008', 'REFORD008', 'C006', 'bbqmate@gmail.com', 'T008', 'Promo Plan', DATE '2024-07-01', 1080.00, 'Delivered', 'In-house Logistics', 'Klang', 'Paid', 108, 'InHouse Delivery');
+INSERT INTO "ORDER" VALUES ('ORD009', 'REFORD009', 'C009', 'zestyco@gmail.com', 'T009', 'Payroll Review', DATE '2024-07-01', 870.00, 'Confirmed', 'DHL', 'Miri', 'Pending', 87, 'DHL Malaysia');
+INSERT INTO "ORDER" VALUES ('ORD010', 'REFORD010', 'C008', 'streetblend@gmail.com', 'T010', 'Delivery Route Plan', DATE '2024-07-01', 990.00, 'Confirmed', 'In-house Logistics', 'Kota Kinabalu', 'Paid', 99, 'InHouse Delivery');
+
+-- Insert into PAYMENT
+INSERT INTO PAYMENT VALUES (
+  'P001', 'PAY001', 'ORD001', 'REFORD001', 'C002', 'tasteking@gmail.com',
+  DATE '2024-07-01', 1200.00, 'Bank Transfer', 'Paid',
+  'Full payment received', 0.00, 60.00, 40.00, '30 days'
+);
+
+INSERT INTO PAYMENT VALUES (
+  'P002', 'PAY002', 'ORD002', 'REFORD002', 'C003', 'hotflame@gmail.com',
+  DATE '2024-07-01', 800.00, 'Credit Card', 'Pending',
+  'Awaiting clearance', 0.00, 40.00, 20.00, '30 days'
+);
+
+INSERT INTO PAYMENT VALUES (
+  'P003', 'PAY003', 'ORD003', 'REFORD003', 'C005', 'masterblend@gmail.com',
+  DATE '2024-07-01', 950.00, 'FPX', 'Paid',
+  'Payment complete', 0.00, 47.50, 25.00, '14 days'
+);
+
+INSERT INTO PAYMENT VALUES (
+  'P004', 'PAY004', 'ORD004', 'REFORD004', 'C007', 'royalsauce@gmail.com',
+  DATE '2024-07-01', 670.00, 'Bank Transfer', 'Unpaid',
+  'Awaiting transfer', 0.00, 33.50, 15.00, '45 days'
+);
+
+INSERT INTO PAYMENT VALUES (
+  'P005', 'PAY005', 'ORD005', 'REFORD005', 'C010', 'spicytrade@gmail.com',
+  DATE '2024-07-01', 730.00, 'Online Banking', 'Paid',
+  'Paid via FPX', 0.00, 36.50, 30.00, '60 days'
+);
+
+INSERT INTO PAYMENT VALUES (
+  'P006', 'PAY006', 'ORD006', 'REFORD006', 'C001', 'sunnytraders@gmail.com',
+  DATE '2024-07-01', 1440.00, 'Bank Transfer', 'Paid',
+  'Full settlement', 0.00, 72.00, 60.00, '30 days'
+);
+
+INSERT INTO PAYMENT VALUES (
+  'P007', 'PAY007', 'ORD007', 'REFORD007', 'C004', 'yumfood@gmail.com',
+  DATE '2024-07-01', 1590.00, 'Credit Card', 'Pending',
+  'Processed by bank', 0.00, 79.50, 50.00, '30 days'
+);
+
+INSERT INTO PAYMENT VALUES (
+  'P008', 'PAY008', 'ORD008', 'REFORD008', 'C006', 'bbqmate@gmail.com',
+  DATE '2024-07-01', 1080.00, 'FPX', 'Paid',
+  'Paid + GST', 0.00, 54.00, 30.00, '14 days'
+);
+
+INSERT INTO PAYMENT VALUES (
+  'P009', 'PAY009', 'ORD009', 'REFORD009', 'C009', 'zestyco@gmail.com',
+  DATE '2024-07-01', 870.00, 'Bank Transfer', 'Paid',
+  'Settled', 0.00, 43.50, 20.00, '30 days'
+);
+
+INSERT INTO PAYMENT VALUES (
+  'P010', 'PAY010', 'ORD010', 'REFORD010', 'C008', 'streetblend@gmail.com',
+  DATE '2024-07-01', 990.00, 'Credit Card', 'Paid',
+  'Auto-pay via card', 0.00, 49.50, 25.00, '30 days'
+);
+
+-- Insert into PRODUCT
+INSERT INTO PRODUCT VALUES (
+  'PRD001', 'Chili Sauce', 'CAT001', 'Hot Sauce', 'Spicy condiment', 'HotBrand',
+  10.00, 1500, 0.5, 0.25, 12, DATE '2025-06-30'
+);
+
+INSERT INTO PRODUCT VALUES (
+  'PRD002', 'Oyster Sauce', 'CAT001', 'Hot Sauce', 'Rich seafood flavor', 'SeaTaste',
+  12.00, 1000, 0.6, 0.30, 12, DATE '2025-07-15'
+);
+
+INSERT INTO PRODUCT VALUES (
+  'PRD003', 'Soy Sauce', 'CAT001', 'Hot Sauce', 'Low sodium', 'PureBrew',
+  8.00, 1800, 0.4, 0.25, 24, DATE '2025-05-20'
+);
+
+INSERT INTO PRODUCT VALUES (
+  'PRD004', 'Curry Sauce', 'CAT001', 'Hot Sauce', 'Mild spicy base', 'CurryRich',
+  9.50, 1200, 0.55, 0.30, 12, DATE '2025-08-10'
+);
+
+INSERT INTO PRODUCT VALUES (
+  'PRD005', 'BBQ Sauce', 'CAT001', 'Hot Sauce', 'Smoky flavor', 'GrillKing',
+  11.00, 800, 0.7, 0.35, 6, DATE '2025-09-01'
+);
+
+INSERT INTO PRODUCT VALUES (
+  'PRD006', 'Sweet Sauce', 'CAT001', 'Hot Sauce', 'Kids friendly', 'SweetDip',
+  9.00, 1300, 0.5, 0.25, 12, DATE '2025-07-30'
+);
+
+INSERT INTO PRODUCT VALUES (
+  'PRD007', 'Satay Sauce', 'CAT001', 'Hot Sauce', 'Peanut-rich blend', 'NutMunch',
+  13.00, 900, 0.6, 0.35, 12, DATE '2025-06-20'
+);
+
+INSERT INTO PRODUCT VALUES (
+  'PRD008', 'Tomato Paste', 'CAT002', 'Soy Products', 'Italian style', 'RedFarm',
+  8.00, 1600, 0.4, 0.30, 24, DATE '2025-05-10'
+);
+
+INSERT INTO PRODUCT VALUES (
+  'PRD009', 'Pepper Sauce', 'CAT001', 'Hot Sauce', 'Spicy black pepper', 'SpiceHeat',
+  9.00, 1100, 0.55, 0.30, 12, DATE '2025-08-15'
+);
+
+INSERT INTO PRODUCT VALUES (
+  'PRD010', 'Thai Sauce', 'CAT001', 'Hot Sauce', 'Sweet chili blend', 'ThaiFiesta',
+  10.00, 1400, 0.5, 0.25, 12, DATE '2025-09-20'
+);
+
+-- Insert into DELIVERY
+INSERT INTO DELIVERY VALUES (
+  'D001', DATE '2024-07-02', 'C002', 'tasteking@gmail.com', 'Kajang', 'InHouse Delivery',
+  'TRK001', 'IMG001.jpg', 15.00, '0112233445', 'Delivered', 'Mr. Tan', 25.00
+);
+
+INSERT INTO DELIVERY VALUES (
+  'D002', DATE '2024-07-02', 'C003', 'hotflame@gmail.com', 'Ipoh', 'InHouse Delivery',
+  'TRK002', 'IMG002.jpg', 18.00, '0133444556', 'Delivered', 'Mr. Goh', 22.00
+);
+
+INSERT INTO DELIVERY VALUES (
+  'D003', DATE '2024-07-02', 'C005', 'masterblend@gmail.com', 'Penang', 'InHouse Delivery',
+  'TRK003', 'IMG003.jpg', 20.00, '0123456789', 'Delivered', 'Ms. Tan', 20.50
+);
+
+INSERT INTO DELIVERY VALUES (
+  'D004', DATE '2024-07-02', 'C007', 'royalsauce@gmail.com', 'Seremban', 'InHouse Delivery',
+  'TRK004', 'IMG004.jpg', 16.00, '0132223344', 'Delivered', 'Mr. Lee', 24.00
+);
+
+INSERT INTO DELIVERY VALUES (
+  'D005', DATE '2024-07-02', 'C010', 'spicytrade@gmail.com', 'Alor Setar', 'InHouse Delivery',
+  'TRK005', 'IMG005.jpg', 17.00, '0199888776', 'Delivered', 'Ms. Nurul', 23.00
+);
+
+INSERT INTO DELIVERY VALUES (
+  'D006', DATE '2024-07-02', 'C001', 'sunnytraders@gmail.com', 'Johor Bahru', 'DHL Malaysia',
+  'TRK006', 'IMG006.jpg', 21.00, '0181122334', 'Delivered', 'Ms. Chong', 26.30
+);
+
+INSERT INTO DELIVERY VALUES (
+  'D007', DATE '2024-07-02', 'C004', 'yumfood@gmail.com', 'Melaka City', 'InHouse Delivery',
+  'TRK007', 'IMG007.jpg', 14.00, '0172233445', 'Delivered', 'Mr. Zain', 27.00
+);
+
+INSERT INTO DELIVERY VALUES (
+  'D008', DATE '2024-07-02', 'C006', 'bbqmate@gmail.com', 'Klang', 'InHouse Delivery',
+  'TRK008', 'IMG008.jpg', 13.00, '0143344455', 'Delivered', 'Mr. Heng', 24.50
+);
+
+INSERT INTO DELIVERY VALUES (
+  'D009', DATE '2024-07-02', 'C009', 'zestyco@gmail.com', 'Miri', 'DHL Malaysia',
+  'TRK009', 'IMG009.jpg', 19.00, '0125566778', 'Delivered', 'Mr. Loh', 24.70
+);
+
+INSERT INTO DELIVERY VALUES (
+  'D010', DATE '2024-07-02', 'C008', 'streetblend@gmail.com', 'Kota Kinabalu', 'InHouse Delivery',
+  'TRK010', 'IMG010.jpg', 16.50, '0117788990', 'Delivered', 'Mr. Kevin', 23.90
+);
+
+-- Insert into ORDERITEM
+INSERT INTO ORDER_ITEM VALUES (
+  'OI001', 'B001', 'ORD001', 'REFORD001', 'D001', DATE '2024-07-02',
+  'V001', 'BLM1234', 'P001', 'PAY001', 'PRD001', 'Chili Sauce',
+  50, 10.00, 'BN001', 500.00, 0.00, 'Shipped', '500g bottle', 'Yes'
+);
+
+INSERT INTO ORDER_ITEM VALUES (
+  'OI002', 'B002', 'ORD002', 'REFORD002', 'D002', DATE '2024-07-02',
+  'V002', 'WXY4567', 'P002', 'PAY002', 'PRD002', 'Oyster Sauce',
+  30, 12.00, 'BN002', 360.00, 5.00, 'Delivered', '300ml glass', 'No'
+);
+
+INSERT INTO ORDER_ITEM VALUES (
+  'OI003', 'B003', 'ORD003', 'REFORD003', 'D003', DATE '2024-07-02',
+  'V003', 'KLM9876', 'P003', 'PAY003', 'PRD003', 'Soy Sauce',
+  25, 8.00, 'BN003', 200.00, 0.00, 'Delivered', 'Low sodium', 'Yes'
+);
+
+INSERT INTO ORDER_ITEM VALUES (
+  'OI004', 'B004', 'ORD004', 'REFORD004', 'D004', DATE '2024-07-02',
+  'V004', 'DEF5555', 'P004', 'PAY004', 'PRD004', 'Curry Sauce',
+  40, 9.50, 'BN004', 380.00, 2.00, 'Pending', 'Mild heat', 'Yes'
+);
+
+INSERT INTO ORDER_ITEM VALUES (
+  'OI005', 'B005', 'ORD005', 'REFORD005', 'D005', DATE '2024-07-02',
+  'V005', 'QWE1234', 'P005', 'PAY005', 'PRD005', 'BBQ Sauce',
+  60, 11.00, 'BN005', 660.00, 3.00, 'Delivered', 'Smoky flavor', 'No'
+);
+
+INSERT INTO ORDER_ITEM VALUES (
+  'OI006', 'B006', 'ORD006', 'REFORD006', 'D006', DATE '2024-07-02',
+  'V006', 'TYU7890', 'P006', 'PAY006', 'PRD006', 'Sweet Sauce',
+  20, 7.00, 'BN006', 140.00, 0.00, 'Delivered', 'Kids friendly', 'Yes'
+);
+
+INSERT INTO ORDER_ITEM VALUES (
+  'OI007', 'B007', 'ORD007', 'REFORD007', 'D007', DATE '2024-07-02',
+  'V007', 'HJK2345', 'P007', 'PAY007', 'PRD007', 'Satay Sauce',
+  35, 13.00, 'BN007', 455.00, 4.00, 'Delivered', 'Peanut rich', 'Yes'
+);
+
+INSERT INTO ORDER_ITEM VALUES (
+  'OI008', 'B008', 'ORD008', 'REFORD008', 'D008', DATE '2024-07-02',
+  'V008', 'ZXC0987', 'P008', 'PAY008', 'PRD008', 'Tomato Paste',
+  28, 6.50, 'BN008', 182.00, 1.00, 'Shipped', 'Italian style', 'No'
+);
+
+INSERT INTO ORDER_ITEM VALUES (
+  'OI009', 'B009', 'ORD009', 'REFORD009', 'D009', DATE '2024-07-02',
+  'V009', 'UIO8765', 'P009', 'PAY009', 'PRD009', 'Pepper Sauce',
+  33, 9.00, 'BN009', 297.00, 0.00, 'Shipped', 'Spicy black pepper', 'Yes'
+);
+
+INSERT INTO ORDER_ITEM VALUES (
+  'OI010', 'B010', 'ORD010', 'REFORD010', 'D010', DATE '2024-07-02',
+  'V010', 'RTY5432', 'P010', 'PAY010', 'PRD010', 'Thai Sauce',
+  45, 10.00, 'BN010', 450.00, 2.00, 'Delivered', 'Sweet chili blend', 'Yes'
+);
+
+-- Insert into RETURN
+INSERT INTO "RETURN" VALUES (
+  'R001', DATE '2024-07-02', 'C002', 'tasteking@gmail.com',
+  'Damaged during transit', 'Broken', 200.00, 'Bank Transfer', 'Mr. Lee',
+  'Approved', 'Pickup scheduled', 'Full'
+);
+
+INSERT INTO "RETURN" VALUES (
+  'R002', DATE '2024-07-02', 'C003', 'hotflame@gmail.com',
+  'Incorrect item', 'Sealed', 100.00, 'Credit Card', 'Ms. Tan',
+  'Approved', 'Under review', 'Partial'
+);
+
+INSERT INTO "RETURN" VALUES (
+  'R003', DATE '2024-07-02', 'C005', 'masterblend@gmail.com',
+  'Expired product', 'Spoiled', 180.00, 'FPX', 'Mr. Chong',
+  'Rejected', 'Outside return window', 'None'
+);
+
+INSERT INTO "RETURN" VALUES (
+  'R004', DATE '2024-07-02', 'C007', 'royalsauce@gmail.com',
+  'Broken bottle', 'Broken', 90.00, 'Credit Card', 'Ms. Farah',
+  'Approved', 'Replacement requested', 'Full'
+);
+
+INSERT INTO "RETURN" VALUES (
+  'R005', DATE '2024-07-02', 'C010', 'spicytrade@gmail.com',
+  'Leaking container', 'Defective', 110.00, 'Bank Transfer', 'Mr. Kevin',
+  'Approved', 'Will issue credit note', 'Full'
+);
+
+INSERT INTO "RETURN" VALUES (
+  'R006', DATE '2024-07-02', 'C001', 'sunnytraders@gmail.com',
+  'Not ordered item', 'New', 70.00, 'FPX', 'Ms. Ng',
+  'Approved', 'Will be picked up', 'Partial'
+);
+
+INSERT INTO "RETURN" VALUES (
+  'R007', DATE '2024-07-02', 'C004', 'yumfood@gmail.com',
+  'Damaged label', 'Opened', 60.00, 'Bank Transfer', 'Mr. Zain',
+  'Pending', 'Quality check required', 'Partial'
+);
+
+INSERT INTO "RETURN" VALUES (
+  'R008', DATE '2024-07-02', 'C006', 'bbqmate@gmail.com',
+  'Broken seal', 'Opened', 95.00, 'FPX', 'Mr. Loh',
+  'Approved', 'Credit refund approved', 'Full'
+);
+
+INSERT INTO "RETURN" VALUES (
+  'R009', DATE '2024-07-02', 'C009', 'zestyco@gmail.com',
+  'Missing product', 'Missing', 125.00, 'Credit Card', 'Mr. Heng',
+  'Approved', 'Reissued item', 'Full'
+);
+
+INSERT INTO "RETURN" VALUES (
+  'R010', DATE '2024-07-02', 'C008', 'streetblend@gmail.com',
+  'Wrong size bottle', 'New', 80.00, 'Bank Transfer', 'Mr. Tey',
+  'Approved', 'Return received', 'Full'
+);
+
+-- Into into INVENTORY
+INSERT INTO INVENTORY VALUES (
+  'INV001', 'CODE001', 'PRD001', 'Chili Sauce', 1500, 300, 2000, 400,
+  'OK', 'Available', 'Mr. Tey', DATE '2024-06-30'
+);
+
+INSERT INTO INVENTORY VALUES (
+  'INV002', 'CODE002', 'PRD002', 'Oyster Sauce', 1000, 250, 1500, 300,
+  'OK', 'Available', 'Ms. Ng', DATE '2024-06-30'
+);
+
+INSERT INTO INVENTORY VALUES (
+  'INV003', 'CODE003', 'PRD003', 'Soy Sauce', 1800, 400, 2500, 500,
+  'OK', 'Available', 'Mr. Goh', DATE '2024-06-30'
+);
+
+INSERT INTO INVENTORY VALUES (
+  'INV004', 'CODE004', 'PRD004', 'Curry Sauce', 1200, 200, 1800, 300,
+  'OK', 'Available', 'Ms. Nurul', DATE '2024-06-30'
+);
+
+INSERT INTO INVENTORY VALUES (
+  'INV005', 'CODE005', 'PRD005', 'BBQ Sauce', 800, 150, 1000, 200,
+  'LOW', 'Low Stock', 'Mr. Chong', DATE '2024-06-30'
+);
+
+INSERT INTO INVENTORY VALUES (
+  'INV006', 'CODE006', 'PRD006', 'Sweet Sauce', 1300, 300, 1600, 350,
+  'OK', 'Available', 'Emily Teo', DATE '2024-06-30'
+);
+
+INSERT INTO INVENTORY VALUES (
+  'INV007', 'CODE007', 'PRD007', 'Satay Sauce', 900, 200, 1200, 300,
+  'OK', 'Available', 'Marcus Lee', DATE '2024-06-30'
+);
+
+INSERT INTO INVENTORY VALUES (
+  'INV008', 'CODE008', 'PRD008', 'Tomato Paste', 1600, 300, 2000, 350,
+  'OK', 'Available', 'Ms. Farah', DATE '2024-06-30'
+);
+
+INSERT INTO INVENTORY VALUES (
+  'INV009', 'CODE009', 'PRD009', 'Pepper Sauce', 1100, 250, 1500, 300,
+  'OK', 'Available', 'Amirul Shah', DATE '2024-06-30'
+);
+
+INSERT INTO INVENTORY VALUES (
+  'INV010', 'CODE010', 'PRD010', 'Thai Sauce', 1400, 300, 1800, 400,
+  'OK', 'Available', 'Nur Aina', DATE '2024-06-30'
+);
+
+-- Insert into STOCK_ADJUSTMENT_RECORD 
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ001', 'A001', 'PRD001', 'Chili Sauce', 'ORD001', 'REFORD001',
+  'INV001', 'CODE001', 'REF-ADJ-01', 10, 50, 60,
+  'Stock audit gain', 'Addition', 100.00, 'Supervisor Lim'
+);
+
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ002', 'A002', 'PRD002', 'Oyster Sauce', 'ORD002', 'REFORD002',
+  'INV002', 'CODE002', 'REF-ADJ-02', -5, 40, 35,
+  'Damaged bottles', 'Deduction', 60.00, 'Manager Wong'
+);
+
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ003', 'A003', 'PRD003', 'Soy Sauce', 'ORD003', 'REFORD003',
+  'INV003', 'CODE003', 'REF-ADJ-03', 8, 30, 38,
+  'Recount update', 'Addition', 64.00, 'Stock Checker'
+);
+
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ004', 'A004', 'PRD004', 'Curry Sauce', 'ORD004', 'REFORD004',
+  'INV004', 'CODE004', 'REF-ADJ-04', -3, 28, 25,
+  'Expired products', 'Deduction', 28.50, 'Supervisor Tan'
+);
+
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ005', 'A005', 'PRD005', 'BBQ Sauce', 'ORD005', 'REFORD005',
+  'INV005', 'CODE005', 'REF-ADJ-05', 15, 60, 75,
+  'Overlooked batch', 'Addition', 165.00, 'Auditor Kee'
+);
+
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ006', 'A006', 'PRD006', 'Sweet Sauce', 'ORD006', 'REFORD006',
+  'INV006', 'CODE006', 'REF-ADJ-06', -7, 45, 38,
+  'Leaked bottles', 'Deduction', 49.00, 'Assistant Ho'
+);
+
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ007', 'A007', 'PRD007', 'Satay Sauce', 'ORD007', 'REFORD007',
+  'INV007', 'CODE007', 'REF-ADJ-07', 5, 25, 30,
+  'Adjustment', 'Addition', 65.00, 'Manager Goh'
+);
+
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ008', 'A008', 'PRD008', 'Tomato Paste', 'ORD008', 'REFORD008',
+  'INV008', 'CODE008', 'REF-ADJ-08', -2, 35, 33,
+  'Cracked bottles', 'Deduction', 13.00, 'Clerk Chan'
+);
+
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ009', 'A009', 'PRD009', 'Pepper Sauce', 'ORD009', 'REFORD009',
+  'INV009', 'CODE009', 'REF-ADJ-09', 6, 40, 46,
+  'Count adjustment', 'Addition', 54.00, 'Executive Ng'
+);
+
+INSERT INTO STOCK_ADJUSTMENT_RECORD VALUES (
+  'ADJ010', 'A010', 'PRD010', 'Thai Sauce', 'ORD010', 'REFORD010',
+  'INV010', 'CODE010', 'REF-ADJ-10', -4, 42, 38,
+  'Customer return', 'Deduction', 40.00, 'Finance Tan'
+);
+
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD001', 'Chili Sauce', 'D001', DATE '2024-07-02');
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD002', 'Oyster Sauce', 'D002', DATE '2024-07-02');
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD003', 'Soy Sauce', 'D003', DATE '2024-07-02');
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD004', 'Curry Sauce', 'D004', DATE '2024-07-02');
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD005', 'BBQ Sauce', 'D005', DATE '2024-07-02');
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD006', 'Sweet Sauce', 'D006', DATE '2024-07-02');
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD007', 'Satay Sauce', 'D007', DATE '2024-07-02');
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD008', 'Tomato Paste', 'D008', DATE '2024-07-02');
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD009', 'Pepper Sauce', 'D009', DATE '2024-07-02');
+INSERT INTO PRODUCT_DELIVERY VALUES ('PRD010', 'Thai Sauce', 'D010', DATE '2024-07-02');
+
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V001', 'BLM1234', 'T001', 'Stock Audit');
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V002', 'WXY4567', 'T002', 'Packing');
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V003', 'KLM9876', 'T003', 'Invoice Review');
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V004', 'DEF5555', 'T004', 'Quality Check');
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V005', 'QWE1234', 'T005', 'Warehouse Reorg');
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V006', 'TYU7890', 'T006', 'Interview Prep');
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V007', 'HJK2345', 'T007', 'IT Upgrade');
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V008', 'ZXC0987', 'T008', 'Promo Plan');
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V009', 'UIO8765', 'T009', 'Payroll Review');
+INSERT INTO VEHICLE_E_TASK_ASSIGNMENT VALUES ('V010', 'RTY5432', 'T010', 'Delivery Route Plan');
+
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T001', 'Stock Audit', 'OI001', 'B001');
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T002', 'Packing', 'OI002', 'B002');
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T003', 'Invoice Review', 'OI003', 'B003');
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T004', 'Quality Check', 'OI004', 'B004');
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T005', 'Warehouse Reorg', 'OI005', 'B005');
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T006', 'Interview Prep', 'OI006', 'B006');
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T007', 'IT Upgrade', 'OI007', 'B007');
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T008', 'Promo Plan', 'OI008', 'B008');
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T009', 'Payroll Review', 'OI009', 'B009');
+INSERT INTO E_TASK_ASSIGNMENT_ORDER_ITEM VALUES ('T010', 'Delivery Route Plan', 'OI010', 'B010');
+
+INSERT INTO PAYMENT_DELIVERY VALUES ('P001', 'PAY001', 'D001', DATE '2024-07-02');
+INSERT INTO PAYMENT_DELIVERY VALUES ('P002', 'PAY002', 'D002', DATE '2024-07-02');
+INSERT INTO PAYMENT_DELIVERY VALUES ('P003', 'PAY003', 'D003', DATE '2024-07-02');
+INSERT INTO PAYMENT_DELIVERY VALUES ('P004', 'PAY004', 'D004', DATE '2024-07-02');
+INSERT INTO PAYMENT_DELIVERY VALUES ('P005', 'PAY005', 'D005', DATE '2024-07-02');
+INSERT INTO PAYMENT_DELIVERY VALUES ('P006', 'PAY006', 'D006', DATE '2024-07-02');
+INSERT INTO PAYMENT_DELIVERY VALUES ('P007', 'PAY007', 'D007', DATE '2024-07-02');
+INSERT INTO PAYMENT_DELIVERY VALUES ('P008', 'PAY008', 'D008', DATE '2024-07-02');
+INSERT INTO PAYMENT_DELIVERY VALUES ('P009', 'PAY009', 'D009', DATE '2024-07-02');
+INSERT INTO PAYMENT_DELIVERY VALUES ('P010', 'PAY010', 'D010', DATE '2024-07-02');
+
+INSERT INTO DELIVERY_VEHICLE VALUES ('D001', DATE '2024-07-02', 'V001', 'BLM1234');
+INSERT INTO DELIVERY_VEHICLE VALUES ('D002', DATE '2024-07-02', 'V002', 'WXY4567');
+INSERT INTO DELIVERY_VEHICLE VALUES ('D003', DATE '2024-07-02', 'V003', 'KLM9876');
+INSERT INTO DELIVERY_VEHICLE VALUES ('D004', DATE '2024-07-02', 'V004', 'DEF5555');
+INSERT INTO DELIVERY_VEHICLE VALUES ('D005', DATE '2024-07-02', 'V005', 'QWE1234');
+INSERT INTO DELIVERY_VEHICLE VALUES ('D006', DATE '2024-07-02', 'V006', 'TYU7890');
+INSERT INTO DELIVERY_VEHICLE VALUES ('D007', DATE '2024-07-02', 'V007', 'HJK2345');
+INSERT INTO DELIVERY_VEHICLE VALUES ('D008', DATE '2024-07-02', 'V008', 'ZXC0987');
+INSERT INTO DELIVERY_VEHICLE VALUES ('D009', DATE '2024-07-02', 'V009', 'UIO8765');
+INSERT INTO DELIVERY_VEHICLE VALUES ('D010', DATE '2024-07-02', 'V010', 'RTY5432');
+
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG001', 'B001', 'D001', DATE '2024-07-02');
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG002', 'B002', 'D002', DATE '2024-07-02');
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG003', 'B003', 'D003', DATE '2024-07-02');
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG004', 'B004', 'D004', DATE '2024-07-02');
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG005', 'B005', 'D005', DATE '2024-07-02');
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG006', 'B006', 'D006', DATE '2024-07-02');
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG007', 'B007', 'D007', DATE '2024-07-02');
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG008', 'B008', 'D008', DATE '2024-07-02');
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG009', 'B009', 'D009', DATE '2024-07-02');
+INSERT INTO PACKAGING_DELIVERY VALUES ('PKG010', 'B010', 'D010', DATE '2024-07-02');
+
+INSERT INTO VEHICLE_PACKAGING VALUES ('V001', 'BLM1234', 'PKG001', 'B001');
+INSERT INTO VEHICLE_PACKAGING VALUES ('V002', 'WXY4567', 'PKG002', 'B002');
+INSERT INTO VEHICLE_PACKAGING VALUES ('V003', 'KLM9876', 'PKG003', 'B003');
+INSERT INTO VEHICLE_PACKAGING VALUES ('V004', 'DEF5555', 'PKG004', 'B004');
+INSERT INTO VEHICLE_PACKAGING VALUES ('V005', 'QWE1234', 'PKG005', 'B005');
+INSERT INTO VEHICLE_PACKAGING VALUES ('V006', 'TYU7890', 'PKG006', 'B006');
+INSERT INTO VEHICLE_PACKAGING VALUES ('V007', 'HJK2345', 'PKG007', 'B007');
+INSERT INTO VEHICLE_PACKAGING VALUES ('V008', 'ZXC0987', 'PKG008', 'B008');
+INSERT INTO VEHICLE_PACKAGING VALUES ('V009', 'UIO8765', 'PKG009', 'B009');
+INSERT INTO VEHICLE_PACKAGING VALUES ('V010', 'RTY5432', 'PKG010', 'B010');
+
+INSERT INTO VEHICLE_PRODUCT VALUES ('V001', 'BLM1234', 'PRD001', 'Chili Sauce');
+INSERT INTO VEHICLE_PRODUCT VALUES ('V002', 'WXY4567', 'PRD002', 'Oyster Sauce');
+INSERT INTO VEHICLE_PRODUCT VALUES ('V003', 'KLM9876', 'PRD003', 'Soy Sauce');
+INSERT INTO VEHICLE_PRODUCT VALUES ('V004', 'DEF5555', 'PRD004', 'Curry Sauce');
+INSERT INTO VEHICLE_PRODUCT VALUES ('V005', 'QWE1234', 'PRD005', 'BBQ Sauce');
+INSERT INTO VEHICLE_PRODUCT VALUES ('V006', 'TYU7890', 'PRD006', 'Sweet Sauce');
+INSERT INTO VEHICLE_PRODUCT VALUES ('V007', 'HJK2345', 'PRD007', 'Satay Sauce');
+INSERT INTO VEHICLE_PRODUCT VALUES ('V008', 'ZXC0987', 'PRD008', 'Tomato Paste');
+INSERT INTO VEHICLE_PRODUCT VALUES ('V009', 'UIO8765', 'PRD009', 'Pepper Sauce');
+INSERT INTO VEHICLE_PRODUCT VALUES ('V010', 'RTY5432', 'PRD010', 'Thai Sauce');
+
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP001', 'IC001', 'R001', DATE '2024-07-02');
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP002', 'IC002', 'R002', DATE '2024-07-02');
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP003', 'IC003', 'R003', DATE '2024-07-02');
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP004', 'IC004', 'R004', DATE '2024-07-02');
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP005', 'IC005', 'R005', DATE '2024-07-02');
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP006', 'IC006', 'R006', DATE '2024-07-02');
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP007', 'IC007', 'R007', DATE '2024-07-02');
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP008', 'IC008', 'R008', DATE '2024-07-02');
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP009', 'IC009', 'R009', DATE '2024-07-02');
+INSERT INTO EMPLOYEE_RETURN VALUES ('EMP010', 'IC010', 'R010', DATE '2024-07-02');
+
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP001', 'IC001');
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP003', 'IC003');
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP005', 'IC005');
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP007', 'IC007');
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP009', 'IC009');
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP002', 'IC002');
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP004', 'IC004');
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP006', 'IC006');
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP008', 'IC008');
+INSERT INTO EMPLOYEE_EMPLOYEE VALUES ('EMP010', 'IC010');
+
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP001', 'IC001', 'T001', 'Stock Audit');
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP002', 'IC002', 'T002', 'Packing');
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP003', 'IC003', 'T003', 'Invoice Review');
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP004', 'IC004', 'T004', 'Quality Check');
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP005', 'IC005', 'T005', 'Warehouse Reorg');
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP006', 'IC006', 'T006', 'Interview Prep');
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP007', 'IC007', 'T007', 'IT Upgrade');
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP008', 'IC008', 'T008', 'Promo Plan');
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP009', 'IC009', 'T009', 'Payroll Review');
+INSERT INTO EMPLOYEE_E_TASK_ASSIGNMENT VALUES ('EMP010', 'IC010', 'T010', 'Delivery Route Plan');
+
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T001', 'Stock Audit', 'D001', DATE '2024-07-02');
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T002', 'Packing', 'D002', DATE '2024-07-02');
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T003', 'Invoice Review', 'D003', DATE '2024-07-02');
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T004', 'Quality Check', 'D004', DATE '2024-07-02');
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T005', 'Warehouse Reorg', 'D005', DATE '2024-07-02');
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T006', 'Interview Prep', 'D006', DATE '2024-07-02');
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T007', 'IT Upgrade', 'D007', DATE '2024-07-02');
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T008', 'Promo Plan', 'D008', DATE '2024-07-02');
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T009', 'Payroll Review', 'D009', DATE '2024-07-02');
+INSERT INTO E_TASK_ASSIGNMENT_DELIVERY VALUES ('T010', 'Delivery Route Plan', 'D010', DATE '2024-07-02');
+
+INSERT INTO DELIVERY_PAYMENT VALUES ('D001', DATE '2024-07-02', 'P001', 'PAY001');
+INSERT INTO DELIVERY_PAYMENT VALUES ('D002', DATE '2024-07-02', 'P002', 'PAY002');
+INSERT INTO DELIVERY_PAYMENT VALUES ('D003', DATE '2024-07-02', 'P003', 'PAY003');
+INSERT INTO DELIVERY_PAYMENT VALUES ('D004', DATE '2024-07-02', 'P004', 'PAY004');
+INSERT INTO DELIVERY_PAYMENT VALUES ('D005', DATE '2024-07-02', 'P005', 'PAY005');
+INSERT INTO DELIVERY_PAYMENT VALUES ('D006', DATE '2024-07-02', 'P006', 'PAY006');
+INSERT INTO DELIVERY_PAYMENT VALUES ('D007', DATE '2024-07-02', 'P007', 'PAY007');
+INSERT INTO DELIVERY_PAYMENT VALUES ('D008', DATE '2024-07-02', 'P008', 'PAY008');
+INSERT INTO DELIVERY_PAYMENT VALUES ('D009', DATE '2024-07-02', 'P009', 'PAY009');
+INSERT INTO DELIVERY_PAYMENT VALUES ('D010', DATE '2024-07-02', 'P010', 'PAY010');
+
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P001', 'PAY001', 'T001', 'Stock Audit');
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P002', 'PAY002', 'T002', 'Packing');
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P003', 'PAY003', 'T003', 'Invoice Review');
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P004', 'PAY004', 'T004', 'Quality Check');
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P005', 'PAY005', 'T005', 'Warehouse Reorg');
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P006', 'PAY006', 'T006', 'Interview Prep');
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P007', 'PAY007', 'T007', 'IT Upgrade');
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P008', 'PAY008', 'T008', 'Promo Plan');
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P009', 'PAY009', 'T009', 'Payroll Review');
+INSERT INTO PAYMENT_E_TASK_ASSIGNMENT VALUES ('P010', 'PAY010', 'T010', 'Delivery Route Plan');
+
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C001', 'sunnytraders@gmail.com', 'T001', 'Stock Audit');
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C002', 'tasteking@gmail.com', 'T002', 'Packing');
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C003', 'hotflame@gmail.com', 'T003', 'Invoice Review');
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C004', 'yumfood@gmail.com', 'T004', 'Quality Check');
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C005', 'masterblend@gmail.com', 'T005', 'Warehouse Reorg');
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C006', 'bbqmate@gmail.com', 'T006', 'Interview Prep');
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C007', 'royalsauce@gmail.com', 'T007', 'IT Upgrade');
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C008', 'streetblend@gmail.com', 'T008', 'Promo Plan');
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C009', 'zestyco@gmail.com', 'T009', 'Payroll Review');
+INSERT INTO COMPANY_E_TASK_ASSIGNMENT VALUES ('C010', 'spicytrade@gmail.com', 'T010', 'Delivery Route Plan');
+
+INSERT INTO COMPANY_PRODUCT VALUES ('C001', 'sunnytraders@gmail.com', 'PRD001', 'Chili Sauce');
+INSERT INTO COMPANY_PRODUCT VALUES ('C002', 'tasteking@gmail.com', 'PRD002', 'Oyster Sauce');
+INSERT INTO COMPANY_PRODUCT VALUES ('C003', 'hotflame@gmail.com', 'PRD003', 'Soy Sauce');
+INSERT INTO COMPANY_PRODUCT VALUES ('C004', 'yumfood@gmail.com', 'PRD004', 'Curry Sauce');
+INSERT INTO COMPANY_PRODUCT VALUES ('C005', 'masterblend@gmail.com', 'PRD005', 'BBQ Sauce');
+INSERT INTO COMPANY_PRODUCT VALUES ('C006', 'bbqmate@gmail.com', 'PRD006', 'Sweet Sauce');
+INSERT INTO COMPANY_PRODUCT VALUES ('C007', 'royalsauce@gmail.com', 'PRD007', 'Satay Sauce');
+INSERT INTO COMPANY_PRODUCT VALUES ('C008', 'streetblend@gmail.com', 'PRD008', 'Tomato Paste');
+INSERT INTO COMPANY_PRODUCT VALUES ('C009', 'zestyco@gmail.com', 'PRD009', 'Pepper Sauce');
+INSERT INTO COMPANY_PRODUCT VALUES ('C010', 'spicytrade@gmail.com', 'PRD010', 'Thai Sauce');
+
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD001', 'Chili Sauce', 'P001', 'PAY001');
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD002', 'Oyster Sauce', 'P002', 'PAY002');
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD003', 'Soy Sauce', 'P003', 'PAY003');
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD004', 'Curry Sauce', 'P004', 'PAY004');
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD005', 'BBQ Sauce', 'P005', 'PAY005');
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD006', 'Sweet Sauce', 'P006', 'PAY006');
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD007', 'Satay Sauce', 'P007', 'PAY007');
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD008', 'Tomato Paste', 'P008', 'PAY008');
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD009', 'Pepper Sauce', 'P009', 'PAY009');
+INSERT INTO PRODUCT_PAYMENT VALUES ('PRD010', 'Thai Sauce', 'P010', 'PAY010');
+
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG001', 'B001', 'C001', 'sunnytraders@gmail.com');
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG002', 'B002', 'C002', 'tasteking@gmail.com');
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG003', 'B003', 'C003', 'hotflame@gmail.com');
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG004', 'B004', 'C004', 'yumfood@gmail.com');
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG005', 'B005', 'C005', 'masterblend@gmail.com');
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG006', 'B006', 'C006', 'bbqmate@gmail.com');
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG007', 'B007', 'C007', 'royalsauce@gmail.com');
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG008', 'B008', 'C008', 'streetblend@gmail.com');
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG009', 'B009', 'C009', 'zestyco@gmail.com');
+INSERT INTO PACKAGING_COMPANY VALUES ('PKG010', 'B010', 'C010', 'spicytrade@gmail.com');
+
+INSERT INTO ORDER_DELIVERY VALUES ('ORD001', 'REFORD001', 'D001', DATE '2024-07-02');
+INSERT INTO ORDER_DELIVERY VALUES ('ORD002', 'REFORD002', 'D002', DATE '2024-07-02');
+INSERT INTO ORDER_DELIVERY VALUES ('ORD003', 'REFORD003', 'D003', DATE '2024-07-02');
+INSERT INTO ORDER_DELIVERY VALUES ('ORD004', 'REFORD004', 'D004', DATE '2024-07-02');
+INSERT INTO ORDER_DELIVERY VALUES ('ORD005', 'REFORD005', 'D005', DATE '2024-07-02');
+INSERT INTO ORDER_DELIVERY VALUES ('ORD006', 'REFORD006', 'D006', DATE '2024-07-02');
+INSERT INTO ORDER_DELIVERY VALUES ('ORD007', 'REFORD007', 'D007', DATE '2024-07-02');
+INSERT INTO ORDER_DELIVERY VALUES ('ORD008', 'REFORD008', 'D008', DATE '2024-07-02');
+INSERT INTO ORDER_DELIVERY VALUES ('ORD009', 'REFORD009', 'D009', DATE '2024-07-02');
+INSERT INTO ORDER_DELIVERY VALUES ('ORD010', 'REFORD010', 'D010', DATE '2024-07-02');
+
+INSERT INTO ORDER_VEHICLE VALUES ('ORD001', 'REFORD001', 'V001', 'BLM1234');
+INSERT INTO ORDER_VEHICLE VALUES ('ORD002', 'REFORD002', 'V002', 'WXY4567');
+INSERT INTO ORDER_VEHICLE VALUES ('ORD003', 'REFORD003', 'V003', 'KLM9876');
+INSERT INTO ORDER_VEHICLE VALUES ('ORD004', 'REFORD004', 'V004', 'DEF5555');
+INSERT INTO ORDER_VEHICLE VALUES ('ORD005', 'REFORD005', 'V005', 'QWE1234');
+INSERT INTO ORDER_VEHICLE VALUES ('ORD006', 'REFORD006', 'V006', 'TYU7890');
+INSERT INTO ORDER_VEHICLE VALUES ('ORD007', 'REFORD007', 'V007', 'HJK2345');
+INSERT INTO ORDER_VEHICLE VALUES ('ORD008', 'REFORD008', 'V008', 'ZXC0987');
+INSERT INTO ORDER_VEHICLE VALUES ('ORD009', 'REFORD009', 'V009', 'UIO8765');
+INSERT INTO ORDER_VEHICLE VALUES ('ORD010', 'REFORD010', 'V010', 'RTY5432');
+
+INSERT INTO VEHICLE_COMPANY VALUES ('V001', 'BLM1234', 'C001', 'sunnytraders@gmail.com');
+INSERT INTO VEHICLE_COMPANY VALUES ('V002', 'WXY4567', 'C002', 'tasteking@gmail.com');
+INSERT INTO VEHICLE_COMPANY VALUES ('V003', 'KLM9876', 'C003', 'hotflame@gmail.com');
+INSERT INTO VEHICLE_COMPANY VALUES ('V004', 'DEF5555', 'C004', 'yumfood@gmail.com');
+INSERT INTO VEHICLE_COMPANY VALUES ('V005', 'QWE1234', 'C005', 'masterblend@gmail.com');
+INSERT INTO VEHICLE_COMPANY VALUES ('V006', 'TYU7890', 'C006', 'bbqmate@gmail.com');
+INSERT INTO VEHICLE_COMPANY VALUES ('V007', 'HJK2345', 'C007', 'royalsauce@gmail.com');
+INSERT INTO VEHICLE_COMPANY VALUES ('V008', 'ZXC0987', 'C008', 'streetblend@gmail.com');
+INSERT INTO VEHICLE_COMPANY VALUES ('V009', 'UIO8765', 'C009', 'zestyco@gmail.com');
+INSERT INTO VEHICLE_COMPANY VALUES ('V010', 'RTY5432', 'C010', 'spicytrade@gmail.com');
+
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C001', 'sunnytraders@gmail.com', 'OI001', 'B001');
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C002', 'tasteking@gmail.com', 'OI002', 'B002');
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C003', 'hotflame@gmail.com', 'OI003', 'B003');
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C004', 'yumfood@gmail.com', 'OI004', 'B004');
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C005', 'masterblend@gmail.com', 'OI005', 'B005');
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C006', 'bbqmate@gmail.com', 'OI006', 'B006');
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C007', 'royalsauce@gmail.com', 'OI007', 'B007');
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C008', 'streetblend@gmail.com', 'OI008', 'B008');
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C009', 'zestyco@gmail.com', 'OI009', 'B009');
+INSERT INTO COMPANY_ORDER_ITEM VALUES ('C010', 'spicytrade@gmail.com', 'OI010', 'B010');
+
+INSERT INTO ORDER_PACKAGING VALUES ('ORD001', 'REFORD001', 'PKG001', 'B001');
+INSERT INTO ORDER_PACKAGING VALUES ('ORD002', 'REFORD002', 'PKG002', 'B002');
+INSERT INTO ORDER_PACKAGING VALUES ('ORD003', 'REFORD003', 'PKG003', 'B003');
+INSERT INTO ORDER_PACKAGING VALUES ('ORD004', 'REFORD004', 'PKG004', 'B004');
+INSERT INTO ORDER_PACKAGING VALUES ('ORD005', 'REFORD005', 'PKG005', 'B005');
+INSERT INTO ORDER_PACKAGING VALUES ('ORD006', 'REFORD006', 'PKG006', 'B006');
+INSERT INTO ORDER_PACKAGING VALUES ('ORD007', 'REFORD007', 'PKG007', 'B007');
+INSERT INTO ORDER_PACKAGING VALUES ('ORD008', 'REFORD008', 'PKG008', 'B008');
+INSERT INTO ORDER_PACKAGING VALUES ('ORD009', 'REFORD009', 'PKG009', 'B009');
+INSERT INTO ORDER_PACKAGING VALUES ('ORD010', 'REFORD010', 'PKG010', 'B010');
+
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG001', 'B001', 'P001', 'PAY001');
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG002', 'B002', 'P002', 'PAY002');
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG003', 'B003', 'P003', 'PAY003');
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG004', 'B004', 'P004', 'PAY004');
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG005', 'B005', 'P005', 'PAY005');
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG006', 'B006', 'P006', 'PAY006');
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG007', 'B007', 'P007', 'PAY007');
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG008', 'B008', 'P008', 'PAY008');
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG009', 'B009', 'P009', 'PAY009');
+INSERT INTO PACKAGING_PAYMENT VALUES ('PKG010', 'B010', 'P010', 'PAY010');
+
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P001', 'PAY001', 'ADJ001', 'A001');
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P002', 'PAY002', 'ADJ002', 'A002');
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P003', 'PAY003', 'ADJ003', 'A003');
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P004', 'PAY004', 'ADJ004', 'A004');
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P005', 'PAY005', 'ADJ005', 'A005');
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P006', 'PAY006', 'ADJ006', 'A006');
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P007', 'PAY007', 'ADJ007', 'A007');
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P008', 'PAY008', 'ADJ008', 'A008');
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P009', 'PAY009', 'ADJ009', 'A009');
+INSERT INTO PAYMENT_STOCK_ADJUST_RECORD VALUES ('P010', 'PAY010', 'ADJ010', 'A010');
+
+INSERT INTO ORDER_PRODUCT VALUES ('ORD001', 'REFORD001', 'PRD001', 'Chili Sauce');
+INSERT INTO ORDER_PRODUCT VALUES ('ORD002', 'REFORD002', 'PRD002', 'Oyster Sauce');
+INSERT INTO ORDER_PRODUCT VALUES ('ORD003', 'REFORD003', 'PRD003', 'Soy Sauce');
+INSERT INTO ORDER_PRODUCT VALUES ('ORD004', 'REFORD004', 'PRD004', 'Curry Sauce');
+INSERT INTO ORDER_PRODUCT VALUES ('ORD005', 'REFORD005', 'PRD005', 'BBQ Sauce');
+INSERT INTO ORDER_PRODUCT VALUES ('ORD006', 'REFORD006', 'PRD006', 'Sweet Sauce');
+INSERT INTO ORDER_PRODUCT VALUES ('ORD007', 'REFORD007', 'PRD007', 'Satay Sauce');
+INSERT INTO ORDER_PRODUCT VALUES ('ORD008', 'REFORD008', 'PRD008', 'Tomato Paste');
+INSERT INTO ORDER_PRODUCT VALUES ('ORD009', 'REFORD009', 'PRD009', 'Pepper Sauce');
+INSERT INTO ORDER_PRODUCT VALUES ('ORD010', 'REFORD010', 'PRD010', 'Thai Sauce');
+
+INSERT INTO RETURN_PAYMENT VALUES ('R001', DATE '2024-07-02', 'P001', 'PAY001');
+INSERT INTO RETURN_PAYMENT VALUES ('R002', DATE '2024-07-02', 'P002', 'PAY002');
+INSERT INTO RETURN_PAYMENT VALUES ('R003', DATE '2024-07-02', 'P003', 'PAY003');
+INSERT INTO RETURN_PAYMENT VALUES ('R004', DATE '2024-07-02', 'P004', 'PAY004');
+INSERT INTO RETURN_PAYMENT VALUES ('R005', DATE '2024-07-02', 'P005', 'PAY005');
+INSERT INTO RETURN_PAYMENT VALUES ('R006', DATE '2024-07-02', 'P006', 'PAY006');
+INSERT INTO RETURN_PAYMENT VALUES ('R007', DATE '2024-07-02', 'P007', 'PAY007');
+INSERT INTO RETURN_PAYMENT VALUES ('R008', DATE '2024-07-02', 'P008', 'PAY008');
+INSERT INTO RETURN_PAYMENT VALUES ('R009', DATE '2024-07-02', 'P009', 'PAY009');
+INSERT INTO RETURN_PAYMENT VALUES ('R010', DATE '2024-07-02', 'P010', 'PAY010');

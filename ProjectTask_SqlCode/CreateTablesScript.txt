@@ -1,0 +1,643 @@
+-- Create Table: EMPLOYEE
+CREATE TABLE EMPLOYEE (
+    Employee_id           VARCHAR2(50) NOT NULL,
+    Employee_ic           VARCHAR2(50) NOT NULL,
+    Employee_hired_date   DATE NOT NULL,
+    Employee_department   VARCHAR2(100),
+    Employee_full_name    VARCHAR2(100) NOT NULL,
+    Employee_email        VARCHAR2(100) NOT NULL,
+    PRIMARY KEY (Employee_id, Employee_ic)
+);
+
+-- Create Table: OWNER
+CREATE TABLE OWNER (
+    Owner_id               VARCHAR2(50) NOT NULL,
+    Owner_tax_no           VARCHAR2(50) NOT NULL,
+    Employee_id            VARCHAR2(50) NOT NULL,
+    Employee_ic            VARCHAR2(50) NOT NULL,
+    Owner_age              NUMBER(3) NOT NULL,
+    Owner_total_investment NUMBER(12,2) NOT NULL,
+    Owner_risk_tolerance   VARCHAR2(20) NOT NULL,
+    Owner_authority_level  VARCHAR2(50),
+    Owner_profit_ratio     NUMBER(5,2) NOT NULL,
+    PRIMARY KEY (Owner_id, Owner_tax_no),
+    FOREIGN KEY (Employee_id, Employee_ic) REFERENCES EMPLOYEE(Employee_id, Employee_ic)
+);
+
+-- Create Table: STAFF
+CREATE TABLE STAFF (
+    Staff_id            VARCHAR2(50) NOT NULL,
+    Staff_contact       VARCHAR2(20) NOT NULL,
+    Employee_id         VARCHAR2(50) NOT NULL,
+    Employee_ic         VARCHAR2(50) NOT NULL,
+    Staff_position      VARCHAR2(50) NOT NULL,
+    Staff_job_scope     VARCHAR2(200),
+    Staff_health_issues VARCHAR2(200),
+    Staff_address       VARCHAR2(200),
+    Staff_status        VARCHAR2(20) NOT NULL,
+    Staff_salary        NUMBER(10,2) NOT NULL,
+    PRIMARY KEY (Staff_id, Staff_contact),
+    FOREIGN KEY (Employee_id, Employee_ic) REFERENCES EMPLOYEE(Employee_id, Employee_ic)
+);
+
+-- Create Table: VEHICLE
+CREATE TABLE VEHICLE (
+    Vehicle_id                 VARCHAR2(50) NOT NULL,
+    Vehicle_license_plate      VARCHAR2(20) NOT NULL,
+    Vehicle_type               VARCHAR2(50) NOT NULL,
+    Vehicle_registration_no    VARCHAR2(50) NOT NULL,
+    Vehicle_owner              VARCHAR2(100),
+    Vehicle_road_tax_expiration DATE,
+    Vehicle_last_service_date  DATE,
+    Vehicle_status             VARCHAR2(30) NOT NULL,
+    Vehicle_driver_schedule    VARCHAR2(100),
+    Vehicle_capacity           NUMBER(6,2) NOT NULL,
+    PRIMARY KEY (Vehicle_id, Vehicle_license_plate)
+);
+
+-- Create Table: PACKAGING
+CREATE TABLE PACKAGING (
+    Packaging_id            VARCHAR2(50) NOT NULL,
+    Packaging_batch_id      VARCHAR2(50) NOT NULL,
+    Packaging_date          DATE NOT NULL,
+    Packaging_weight        NUMBER(6,2) NOT NULL,
+    Packaging_type          VARCHAR2(50),
+    Package_amount          NUMBER(10,2) NOT NULL,
+    Packaging_remark        VARCHAR2(200),
+    Packaging_fragile_flag  VARCHAR2(5) NOT NULL,
+    Packaging_dimension     VARCHAR2(100),
+    Packaging_status        VARCHAR2(30) NOT NULL,
+    PRIMARY KEY (Packaging_id, Packaging_batch_id)
+);
+
+-- Create Table: CATEGORY
+CREATE TABLE CATEGORY (
+    Category_id                 VARCHAR2(50) NOT NULL,
+    Category_name               VARCHAR2(100) NOT NULL,
+    Category_description        VARCHAR2(200),
+    Category_tax                NUMBER(5,2),
+    Category_popularity         NUMBER(5),
+    Category_display_order      NUMBER(3),
+    Category_type               VARCHAR2(50),
+    Category_is_fragile         VARCHAR2(5),
+    Category_active_status      VARCHAR2(10),
+    Category_storage_requirement VARCHAR2(100),
+    PRIMARY KEY (Category_id, Category_name)
+);
+
+-- Create Table: PAYSLIP
+CREATE TABLE PAYSLIP (
+    Payslip_id                 VARCHAR2(50) NOT NULL,
+    Payslip_EPF_no             VARCHAR2(50) NOT NULL,
+    Employee_id                VARCHAR2(50) NOT NULL,
+    Employee_ic                VARCHAR2(50) NOT NULL,
+    Payslip_email_inform       VARCHAR2(100) NOT NULL,
+    Payslip_bank_account_number VARCHAR2(50) NOT NULL,
+    Payslip_overtime_pay       NUMBER(10,2),
+    Payslip_allowance          NUMBER(10,2),
+    Payslip_date               DATE NOT NULL,
+    Payslip_deductions         NUMBER(10,2),
+    Payslip_basic_salary       NUMBER(10,2) NOT NULL,
+    Payslip_bank_type          VARCHAR2(50),
+    PRIMARY KEY (Payslip_id, Payslip_EPF_no),
+    FOREIGN KEY (Employee_id, Employee_ic) REFERENCES EMPLOYEE(Employee_id, Employee_ic)
+);
+
+-- Create Table: EMPLOYEE_LEAVE_RECORD
+CREATE TABLE EMPLOYEE_LEAVE_RECORD (
+    Leave_id             VARCHAR2(50) NOT NULL,
+    Leave_date           DATE NOT NULL,
+    Employee_id          VARCHAR2(50) NOT NULL,
+    Employee_ic          VARCHAR2(50) NOT NULL,
+    Payslip_id           VARCHAR2(50) NOT NULL,
+    Payslip_EPF_no       VARCHAR2(50) NOT NULL,
+    Leave_department     VARCHAR2(100) NOT NULL,
+    Leave_reason         VARCHAR2(200) NOT NULL,
+    Leave_approved_date  DATE,
+    Leave_paid_leave     NUMBER(3,1),
+    Leave_start_leave    DATE NOT NULL,
+    Leave_end_leave      DATE NOT NULL,
+    Leave_balance        NUMBER(5,2) NOT NULL,
+    Leave_status         VARCHAR2(20) NOT NULL,
+    PRIMARY KEY (Leave_id, Leave_date),
+    FOREIGN KEY (Employee_id, Employee_ic) REFERENCES EMPLOYEE(Employee_id, Employee_ic),
+    FOREIGN KEY (Payslip_id, Payslip_EPF_no) REFERENCES PAYSLIP(Payslip_id, Payslip_EPF_no)
+);
+
+-- Create Table: ATTENDANCE
+CREATE TABLE ATTENDANCE (
+    Attendance_id             VARCHAR2(50) NOT NULL,
+    Attendance_qr_code        VARCHAR2(50) NOT NULL,
+    Employee_id               VARCHAR2(50) NOT NULL,
+    Employee_ic               VARCHAR2(50) NOT NULL,
+    Payslip_id                VARCHAR2(50) NOT NULL,
+    Payslip_EPF_no            VARCHAR2(50) NOT NULL,
+    Attendance_date           DATE NOT NULL,
+    Attendace_check_in_time   TIMESTAMP,
+    Attendace_check_out_time  TIMESTAMP,
+    Attendance_status          VARCHAR2(20),
+    Attendance_type           VARCHAR2(20),
+    Attendance_remarks        VARCHAR2(200),
+    Attendance_validity       VARCHAR2(50),
+    Attendance_method         VARCHAR2(50),
+    PRIMARY KEY (Attendance_id, Attendance_qr_code),
+    FOREIGN KEY (Employee_id, Employee_ic) REFERENCES EMPLOYEE(Employee_id, Employee_ic),
+    FOREIGN KEY (Payslip_id, Payslip_EPF_no) REFERENCES PAYSLIP(Payslip_id, Payslip_EPF_no)
+);
+
+
+
+-- Create Table: EMPLOYEE_TASK ASSIGNMENT
+CREATE TABLE EMPLOYEE_TASK_ASSIGNMENT (
+    Task_id                 VARCHAR2(50) NOT NULL,
+    Task_name               VARCHAR2(100) NOT NULL,
+    Assigned_date           DATE NOT NULL,
+    Task_description        VARCHAR2(200),
+    Due_date                DATE NOT NULL,
+    Task_assign_department  VARCHAR2(100) NOT NULL,
+    Completion_date         DATE ,
+    Task_shift              VARCHAR2(20) NOT NULL,
+    Task_priority           VARCHAR2(20) NOT NULL,
+    Task_incident           VARCHAR2(200),
+    PRIMARY KEY (Task_id, Task_name)
+);
+
+-- Create Table: COMPANY
+CREATE TABLE COMPANY (
+    Company_id         VARCHAR2(50) NOT NULL,
+    Company_email      VARCHAR2(100) NOT NULL,
+    Company_contact    VARCHAR2(20) NOT NULL,
+    Company_address    VARCHAR2(200) NOT NULL,
+    Company_name       VARCHAR2(100) NOT NULL,
+    Company_role       VARCHAR2(50) NOT NULL,
+    Company_PIC        VARCHAR2(100),
+    Company_balance    NUMBER(12,2),
+    PRIMARY KEY (Company_id, Company_email)
+);
+
+-- Create Table: CUSTOMER
+CREATE TABLE CUSTOMER (
+    Customer_id             VARCHAR2(50) NOT NULL,
+    Customer_ref_no         VARCHAR2(50) NOT NULL,
+    Company_id              VARCHAR2(50) NOT NULL,
+    Company_email           VARCHAR2(100) NOT NULL,
+    Customer_company        VARCHAR2(100) NOT NULL,
+    Customer_biling_address VARCHAR2(200) NOT NULL,
+    Customer_region         VARCHAR2(50),
+    Customer_type           VARCHAR2(20) NOT NULL,
+    PRIMARY KEY (Customer_id, Customer_ref_no),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email)
+);
+
+-- Create Table: SUPPLIER
+CREATE TABLE SUPPLIER (
+    Supplier_id               VARCHAR2(50) NOT NULL,
+    Supplier_registration_no  VARCHAR2(50) NOT NULL,
+    Company_id         VARCHAR2(50) NOT NULL,
+    Company_email      VARCHAR2(100) NOT NULL,
+    Supplier_min_order_quantity NUMBER(5) NOT NULL,
+    Supplier_payment_terms    VARCHAR2(100) NOT NULL,
+    Supplier_bank             VARCHAR2(100),
+    Supplier_account_no       VARCHAR2(50),
+    PRIMARY KEY (Supplier_id, Supplier_registration_no),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email)
+);
+
+-- Create Table: ORDER
+CREATE TABLE "ORDER" (
+    Order_id               VARCHAR2(50) NOT NULL,
+    Order_ref_code         VARCHAR2(50) NOT NULL,
+    Company_id             VARCHAR2(50) NOT NULL,
+    Company_email          VARCHAR2(100) NOT NULL,
+    Task_id                VARCHAR2(50) NOT NULL,
+    Task_name              VARCHAR2(100) NOT NULL,
+    Order_date             DATE NOT NULL,
+    Order_total_amount     NUMBER(12,2) NOT NULL,
+    Order_status           VARCHAR2(30),
+    Order_shipping_method  VARCHAR2(50) NOT NULL,
+    Order_address          VARCHAR2(200) NOT NULL,
+    Order_payment_status   VARCHAR2(30),
+    Order_total_quantity   NUMBER(6) NOT NULL,
+    Order_delivery         VARCHAR2(100),
+    PRIMARY KEY (Order_id, Order_ref_code),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email),
+    FOREIGN KEY (Task_id, Task_name) REFERENCES EMPLOYEE_TASK_ASSIGNMENT(Task_id, Task_name)
+);
+
+-- Create Table: PAYMENT
+CREATE TABLE PAYMENT (
+    Payment_id              VARCHAR2(50) NOT NULL,
+    Payment_ref_no          VARCHAR2(50) NOT NULL,
+    Order_id                VARCHAR2(50) NOT NULL,
+    Order_ref_code          VARCHAR2(50) NOT NULL,
+    Company_id              VARCHAR2(50) NOT NULL,
+    Company_email           VARCHAR2(100) NOT NULL,
+    Payment_date            DATE NOT NULL,
+    Payment_amount          NUMBER(12, 2) NOT NULL,
+    Payment_method          VARCHAR2(30),
+    Payment_status          VARCHAR2(30) NOT NULL,
+    Payment_details         VARCHAR2(200),
+    Payment_refund_amount   NUMBER(12, 2),
+    Payment_tax_amount      NUMBER(10, 2),
+    Payment_discount_amount NUMBER(10, 2),
+    Payment_Terms           VARCHAR2(100),
+    PRIMARY KEY (Payment_id, Payment_ref_no),
+    FOREIGN KEY (Order_id, Order_ref_code) REFERENCES "ORDER"(Order_id, Order_ref_code),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email)
+);
+
+-- Create Table: PRODUCT
+CREATE TABLE PRODUCT (
+    Product_id                VARCHAR2(50) NOT NULL,
+    Product_name              VARCHAR2(100) NOT NULL,
+    Category_id               VARCHAR2(50) NOT NULL,
+    Category_name             VARCHAR2(100) NOT NULL,
+    Product_description       VARCHAR2(200),
+    Product_brand             VARCHAR2(100) NOT NULL,
+    Product_unit_price        NUMBER(10, 2) NOT NULL,
+    Product_stock_level       NUMBER(6) NOT NULL,
+    Product_weight            NUMBER(6, 2) NOT NULL,
+    Product_volume_per_unit   NUMBER(6, 2),
+    Product_units_per_carton  NUMBER(5) NOT NULL,
+    Product_expiration_date   DATE,
+    PRIMARY KEY (Product_id, Product_name),
+    FOREIGN KEY (Category_id, Category_name) REFERENCES CATEGORY(Category_id, Category_name)
+);
+
+-- Create Table: DELIVERY
+CREATE TABLE DELIVERY (
+    Delivery_id              VARCHAR2(50) NOT NULL,
+    Delivery_date            DATE NOT NULL,
+    Company_id               VARCHAR2(50) NOT NULL,
+    Company_email            VARCHAR2(100) NOT NULL,
+    Delivery_address         VARCHAR2(200) NOT NULL,
+    Delivery_company_name    VARCHAR2(100) NOT NULL,
+    Delivery_tracking_number VARCHAR2(100),
+    Delivery_proof           VARCHAR2(200),
+    Delivery_fee             NUMBER(10,2),
+    Delivery_contact         VARCHAR2(20) NOT NULL,
+    Delivery_status          VARCHAR2(30) NOT NULL,
+    Delivery_receiver_name   VARCHAR2(100) NOT NULL,
+    Delivery_weight          NUMBER(6,2) NOT NULL,
+    PRIMARY KEY (Delivery_id, Delivery_date),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email)
+);
+
+-- Create Table: ORDER_ITEM
+CREATE TABLE ORDER_ITEM (
+  OrderItem_id                 VARCHAR2(50) NOT NULL,
+  OrderItem_Batch_id           VARCHAR2(50) NOT NULL,
+  Order_id                     VARCHAR2(50) NOT NULL,
+  Order_ref_code               VARCHAR2(50) NOT NULL,
+  Delivery_id                  VARCHAR2(50) NOT NULL,
+  Delivery_date                DATE NOT NULL,
+  Vehicle_id                   VARCHAR2(50) NOT NULL,
+  Vehicle_license_plate        VARCHAR2(50) NOT NULL,
+  Payment_id                   VARCHAR2(50) NOT NULL,
+  Payment_ref_no               VARCHAR2(50) NOT NULL,
+  Product_id                   VARCHAR2(50) NOT NULL,
+  Product_name                 VARCHAR2(100) NOT NULL,
+  OrderItem_quantity           NUMBER(6) NOT NULL,
+  OrderItem_unit_price         NUMBER(10,2) NOT NULL,
+  OrderItem_batch_no           VARCHAR2(50) NOT NULL,
+  OrderItem_line_total         NUMBER(12,2) NOT NULL,
+  OrderItem_discount           NUMBER(5,2),
+  OrderItem_status             VARCHAR2(30),
+  OrderItem_description        VARCHAR2(200),
+  OrderItem_return_eligibility VARCHAR2(10) NOT NULL,
+  PRIMARY KEY (OrderItem_id, OrderItem_Batch_id),
+  FOREIGN KEY (Order_id, Order_ref_code) REFERENCES "ORDER"(Order_id, Order_ref_code),
+  FOREIGN KEY (Delivery_id, Delivery_date) REFERENCES DELIVERY(Delivery_id, Delivery_date),
+  FOREIGN KEY (Vehicle_id, Vehicle_license_plate) REFERENCES VEHICLE(Vehicle_id, Vehicle_license_plate),
+  FOREIGN KEY (Payment_id, Payment_ref_no) REFERENCES PAYMENT(Payment_id, Payment_ref_no),
+  FOREIGN KEY (Product_id, Product_name) REFERENCES PRODUCT(Product_id, Product_name)
+);
+
+--Create Table: RETURN
+CREATE TABLE "RETURN" (
+    Return_id             VARCHAR2(50) NOT NULL,
+    Return_date           DATE NOT NULL,
+    Company_id            VARCHAR2(50) NOT NULL,
+    Company_email         VARCHAR2(100) NOT NULL,
+    Return_reason         VARCHAR2(200) NOT NULL,
+    Return_Item_condition VARCHAR2(50) NOT NULL,
+    Refund_amount         NUMBER(10, 2),
+    Refund_method         VARCHAR2(50),
+    Approved_by           VARCHAR2(100),
+    Return_status         VARCHAR2(30) NOT NULL,
+    Return_notes          VARCHAR2(200),
+    Return_type           VARCHAR2(30) NOT NULL,
+    PRIMARY KEY (Return_id, Return_date),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email)
+);
+
+-- Create Table: INVENTORY
+CREATE TABLE INVENTORY (
+    Inventory_id                 VARCHAR2(50) NOT NULL,
+    Inventory_code               VARCHAR2(50) NOT NULL,
+    Product_id                   VARCHAR2(50) NOT NULL,
+    Product_name                 VARCHAR2(100) NOT NULL,
+    Inventory_stock_level        NUMBER(6) NOT NULL,
+    Inventory_minimum_stock      NUMBER(6) NOT NULL,
+    Inventory_maximum_stock      NUMBER(6) NOT NULL,
+    Inventory_reorder_level      NUMBER(6) NOT NULL,
+    Inventory_reorder_status     VARCHAR2(30),
+    Inventory_stock_status       VARCHAR2(30),
+    Inventory_last_modified_by   VARCHAR2(100),
+    Inventory_last_modified_date DATE,
+    PRIMARY KEY (Inventory_id, Inventory_code),
+    FOREIGN KEY (Product_id, Product_name) REFERENCES PRODUCT(Product_id, Product_name)
+);
+
+-- Create Table: STOCK_ADJUSTMENT_RECORD
+CREATE TABLE STOCK_ADJUSTMENT_RECORD (
+    Adjustment_id        VARCHAR2(50) NOT NULL,
+    Adjustment_code      VARCHAR2(50) NOT NULL,
+    Product_id           VARCHAR2(50) NOT NULL,
+    Product_name         VARCHAR2(100) NOT NULL,
+    Order_id             VARCHAR2(50) NOT NULL,
+    Order_ref_code       VARCHAR2(50) NOT NULL,
+    Inventory_id         VARCHAR2(50) NOT NULL,
+    Inventory_code       VARCHAR2(50) NOT NULL,
+    Adjustment_ref       VARCHAR2(100),
+    Adjustment_quantity  NUMBER(6) NOT NULL,
+    Adjustment_old_val   NUMBER(6),
+    Adjustment_new_val   NUMBER(6),
+    Adjustment_remark    VARCHAR2(200),
+    Adjustment_type      VARCHAR2(30) NOT NULL,
+    Adjustment_amount    NUMBER(10,2),
+    Adjustment_by        VARCHAR2(100),
+    PRIMARY KEY (Adjustment_id, Adjustment_code),
+    FOREIGN KEY (Product_id, Product_name) REFERENCES PRODUCT(Product_id, Product_name),
+    FOREIGN KEY (Order_id, Order_ref_code) REFERENCES "ORDER"(Order_id, Order_ref_code),
+    FOREIGN KEY (Inventory_id, Inventory_code) REFERENCES INVENTORY(Inventory_id, Inventory_code)
+);
+
+CREATE TABLE PRODUCT_DELIVERY (
+    Product_id    VARCHAR2(50) NOT NULL,
+    Product_name  VARCHAR2(100) NOT NULL,
+    Delivery_id   VARCHAR2(50) NOT NULL,
+    Delivery_date DATE NOT NULL,
+    PRIMARY KEY (Product_id, Product_name, Delivery_id, Delivery_date),
+    FOREIGN KEY (Product_id, Product_name) REFERENCES PRODUCT(Product_id, Product_name),
+    FOREIGN KEY (Delivery_id, Delivery_date) REFERENCES DELIVERY(Delivery_id, Delivery_date)
+);
+
+CREATE TABLE VEHICLE_E_TASK_ASSIGNMENT (
+    Vehicle_id            VARCHAR2(50) NOT NULL,
+    Vehicle_license_plate VARCHAR2(20) NOT NULL,
+    Task_id               VARCHAR2(50) NOT NULL,
+    Task_name             VARCHAR2(100) NOT NULL,
+    PRIMARY KEY (Vehicle_id, Vehicle_license_plate, Task_id, Task_name),
+    FOREIGN KEY (Vehicle_id, Vehicle_license_plate) REFERENCES VEHICLE(Vehicle_id, Vehicle_license_plate),
+    FOREIGN KEY (Task_id, Task_name) REFERENCES EMPLOYEE_TASK_ASSIGNMENT(Task_id, Task_name)
+);
+
+
+CREATE TABLE E_TASK_ASSIGNMENT_ORDER_ITEM (
+    Task_id          VARCHAR2(50) NOT NULL,
+    Task_name        VARCHAR2(100) NOT NULL,
+    OrderItem_id     VARCHAR2(50) NOT NULL,
+    OrderItem_batch_id VARCHAR2(50) NOT NULL,
+    PRIMARY KEY (Task_id, Task_name, OrderItem_id, OrderItem_batch_id),
+    FOREIGN KEY (Task_id, Task_name) REFERENCES EMPLOYEE_TASK_ASSIGNMENT(Task_id, Task_name),
+    FOREIGN KEY (OrderItem_id, OrderItem_batch_id) REFERENCES ORDER_ITEM(OrderItem_id, OrderItem_batch_id)
+);
+
+
+CREATE TABLE PAYMENT_DELIVERY (
+    Payment_id      VARCHAR2(50) NOT NULL,
+    Payment_ref_no  VARCHAR2(100) NOT NULL,
+    Delivery_id     VARCHAR2(50) NOT NULL,
+    Delivery_date   DATE NOT NULL,
+    PRIMARY KEY (Payment_id, Payment_ref_no, Delivery_id, Delivery_date),
+    FOREIGN KEY (Payment_id, Payment_ref_no) REFERENCES PAYMENT(Payment_id, Payment_ref_no),
+    FOREIGN KEY (Delivery_id, Delivery_date) REFERENCES DELIVERY(Delivery_id, Delivery_date)
+);
+
+CREATE TABLE DELIVERY_VEHICLE (
+    Delivery_id           VARCHAR2(50) NOT NULL,
+    Delivery_date         DATE NOT NULL,
+    Vehicle_id            VARCHAR2(50) NOT NULL,
+    Vehicle_license_plate VARCHAR2(20) NOT NULL,
+    PRIMARY KEY (Delivery_id, Delivery_date, Vehicle_id, Vehicle_license_plate),
+    FOREIGN KEY (Delivery_id, Delivery_date) REFERENCES DELIVERY(Delivery_id, Delivery_date),
+    FOREIGN KEY (Vehicle_id, Vehicle_license_plate) REFERENCES VEHICLE(Vehicle_id, Vehicle_license_plate)
+);
+
+CREATE TABLE PACKAGING_DELIVERY (
+    Packaging_id       VARCHAR2(50) NOT NULL,
+    Packaging_batch_id VARCHAR2(50) NOT NULL,
+    Delivery_id        VARCHAR2(50) NOT NULL,
+    Delivery_date      DATE NOT NULL,
+    PRIMARY KEY (Packaging_id, Packaging_batch_id, Delivery_id, Delivery_date),
+    FOREIGN KEY (Packaging_id, Packaging_batch_id) REFERENCES PACKAGING(Packaging_id, Packaging_batch_id),
+    FOREIGN KEY (Delivery_id, Delivery_date) REFERENCES DELIVERY(Delivery_id, Delivery_date)
+);
+
+CREATE TABLE VEHICLE_PACKAGING (
+    Vehicle_id          VARCHAR2(50) NOT NULL,
+    Vehicle_license_plate VARCHAR2(20) NOT NULL,
+    Packaging_id        VARCHAR2(50) NOT NULL,
+    Packaging_batch_id  VARCHAR2(50) NOT NULL,
+    PRIMARY KEY (Vehicle_id, Vehicle_license_plate, Packaging_id, Packaging_batch_id),
+    FOREIGN KEY (Vehicle_id, Vehicle_license_plate) REFERENCES VEHICLE(Vehicle_id, Vehicle_license_plate),
+    FOREIGN KEY (Packaging_id, Packaging_batch_id) REFERENCES PACKAGING(Packaging_id, Packaging_batch_id)
+);
+
+CREATE TABLE VEHICLE_PRODUCT (
+    Vehicle_id            VARCHAR2(50) NOT NULL,
+    Vehicle_license_plate VARCHAR2(20) NOT NULL,
+    Product_id            VARCHAR2(50) NOT NULL,
+    Product_name          VARCHAR2(100) NOT NULL,
+    PRIMARY KEY (Vehicle_id, Vehicle_license_plate, Product_id, Product_name),
+    FOREIGN KEY (Vehicle_id, Vehicle_license_plate) REFERENCES VEHICLE(Vehicle_id, Vehicle_license_plate),
+    FOREIGN KEY (Product_id, Product_name) REFERENCES PRODUCT(Product_id, Product_name)
+);
+
+CREATE TABLE EMPLOYEE_RETURN (
+    Employee_id  VARCHAR2(50) NOT NULL,
+    Employee_ic  VARCHAR2(20) NOT NULL,
+    Return_id    VARCHAR2(50) NOT NULL,
+    Return_date  DATE NOT NULL,
+    PRIMARY KEY (Employee_id, Employee_ic, Return_id, Return_date),
+    FOREIGN KEY (Employee_id, Employee_ic) REFERENCES EMPLOYEE(Employee_id, Employee_ic),
+    FOREIGN KEY (Return_id, Return_date) REFERENCES "RETURN"(Return_id, Return_date)
+);
+
+CREATE TABLE EMPLOYEE_EMPLOYEE(
+    Employee_id VARCHAR2(50) NOT NULL,
+    Employee_ic VARCHAR2(20) NOT NULL,
+    PRIMARY KEY (Employee_id, Employee_ic),
+    FOREIGN KEY (Employee_id, Employee_ic) REFERENCES EMPLOYEE(Employee_id, Employee_ic)
+);
+
+CREATE TABLE EMPLOYEE_E_TASK_ASSIGNMENT (
+    Employee_id  VARCHAR2(50) NOT NULL,
+    Employee_ic  VARCHAR2(20) NOT NULL,
+    Task_id      VARCHAR2(50) NOT NULL,
+    Task_name    VARCHAR2(100) NOT NULL,
+    PRIMARY KEY (Employee_id, Employee_ic, Task_id, Task_name),
+    FOREIGN KEY (Employee_id, Employee_ic) REFERENCES EMPLOYEE(Employee_id, Employee_ic),
+    FOREIGN KEY (Task_id, Task_name) REFERENCES EMPLOYEE_TASK_ASSIGNMENT(Task_id, Task_name)
+);
+
+CREATE TABLE E_TASK_ASSIGNMENT_DELIVERY (
+    Task_id      VARCHAR2(50) NOT NULL,
+    Task_name    VARCHAR2(100) NOT NULL,
+    Delivery_id  VARCHAR2(50) NOT NULL,
+    Delivery_date DATE NOT NULL,
+    PRIMARY KEY (Task_id, Task_name, Delivery_id, Delivery_date),
+    FOREIGN KEY (Task_id, Task_name) REFERENCES EMPLOYEE_TASK_ASSIGNMENT(Task_id, Task_name),
+    FOREIGN KEY (Delivery_id, Delivery_date) REFERENCES DELIVERY(Delivery_id, Delivery_date)
+);
+
+CREATE TABLE DELIVERY_PAYMENT (
+    Delivery_id     VARCHAR2(50) NOT NULL,
+    Delivery_date   DATE NOT NULL,
+    Payment_id      VARCHAR2(50) NOT NULL,
+    Payment_ref_no  VARCHAR2(100) NOT NULL,
+    PRIMARY KEY (Delivery_id, Delivery_date, Payment_id, Payment_ref_no),
+    FOREIGN KEY (Delivery_id, Delivery_date) REFERENCES DELIVERY(Delivery_id, Delivery_date),
+    FOREIGN KEY (Payment_id, Payment_ref_no) REFERENCES PAYMENT(Payment_id, Payment_ref_no)
+);
+
+CREATE TABLE PAYMENT_E_TASK_ASSIGNMENT (
+    Payment_id     VARCHAR2(50) NOT NULL,
+    Payment_ref_no VARCHAR2(100) NOT NULL,
+    Task_id        VARCHAR2(50) NOT NULL,
+    Task_name      VARCHAR2(100) NOT NULL,
+    PRIMARY KEY (Payment_id, Payment_ref_no, Task_id, Task_name),
+    FOREIGN KEY (Payment_id, Payment_ref_no) REFERENCES PAYMENT(Payment_id, Payment_ref_no),
+    FOREIGN KEY (Task_id, Task_name) REFERENCES EMPLOYEE_TASK_ASSIGNMENT(Task_id, Task_name)
+);
+
+CREATE TABLE COMPANY_E_TASK_ASSIGNMENT (
+    Company_id     VARCHAR2(50)   NOT NULL,
+    Company_email  VARCHAR2(100)  NOT NULL,
+    Task_id        VARCHAR2(50)   NOT NULL,
+    Task_name      VARCHAR2(100)  NOT NULL,
+    PRIMARY KEY (Company_id, Company_email, Task_id, Task_name),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email),
+    FOREIGN KEY (Task_id, Task_name) REFERENCES EMPLOYEE_TASK_ASSIGNMENT(Task_id, Task_name)
+);
+
+CREATE TABLE COMPANY_PRODUCT (
+    Company_id     VARCHAR2(50)   NOT NULL,
+    Company_email  VARCHAR2(100)  NOT NULL,
+    Product_id     VARCHAR2(50)   NOT NULL,
+    Product_name   VARCHAR2(100)  NOT NULL,
+    PRIMARY KEY (Company_id, Company_email, Product_id, Product_name),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email),
+    FOREIGN KEY (Product_id, Product_name) REFERENCES PRODUCT(Product_id, Product_name)
+);
+
+CREATE TABLE PRODUCT_PAYMENT (
+    Product_id       VARCHAR2(50)   NOT NULL,
+    Product_name     VARCHAR2(100)  NOT NULL,
+    Payment_id       VARCHAR2(50)   NOT NULL,
+    Payment_ref_no   VARCHAR2(50)   NOT NULL,
+    PRIMARY KEY (Product_id, Product_name, Payment_id, Payment_ref_no),
+    FOREIGN KEY (Product_id, Product_name) REFERENCES PRODUCT(Product_id, Product_name),
+    FOREIGN KEY (Payment_id, Payment_ref_no) REFERENCES PAYMENT(Payment_id, Payment_ref_no)
+);
+
+CREATE TABLE PACKAGING_COMPANY (
+    Packaging_id         VARCHAR2(50)   NOT NULL,
+    Packaging_batch_id   VARCHAR2(50)   NOT NULL,
+    Company_id           VARCHAR2(50)   NOT NULL,
+    Company_email        VARCHAR2(100)  NOT NULL,
+    PRIMARY KEY (Packaging_id, Packaging_batch_id, Company_id, Company_email),
+    FOREIGN KEY (Packaging_id, Packaging_batch_id) REFERENCES PACKAGING(Packaging_id, Packaging_batch_id),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email)
+);
+
+CREATE TABLE ORDER_DELIVERY (
+    Order_id        VARCHAR2(50)  NOT NULL,
+    Order_ref_code  VARCHAR2(50)  NOT NULL,
+    Delivery_id     VARCHAR2(50)  NOT NULL,
+    Delivery_date   DATE          NOT NULL,
+    PRIMARY KEY (Order_id, Order_ref_code, Delivery_id, Delivery_date),
+    FOREIGN KEY (Order_id, Order_ref_code) REFERENCES "ORDER"(Order_id, Order_ref_code),
+    FOREIGN KEY (Delivery_id, Delivery_date) REFERENCES DELIVERY(Delivery_id, Delivery_date)
+);
+
+CREATE TABLE ORDER_VEHICLE (
+    Order_id              VARCHAR2(50)  NOT NULL,
+    Order_ref_code        VARCHAR2(50)  NOT NULL,
+    Vehicle_id            VARCHAR2(50)  NOT NULL,
+    Vehicle_license_plate VARCHAR2(20)  NOT NULL,
+    PRIMARY KEY (Order_id, Order_ref_code, Vehicle_id, Vehicle_license_plate),
+    FOREIGN KEY (Order_id, Order_ref_code) REFERENCES "ORDER"(Order_id, Order_ref_code),
+    FOREIGN KEY (Vehicle_id, Vehicle_license_plate) REFERENCES VEHICLE(Vehicle_id, Vehicle_license_plate)
+);
+
+CREATE TABLE VEHICLE_COMPANY (
+    Vehicle_id            VARCHAR2(50)   NOT NULL,
+    Vehicle_license_plate VARCHAR2(20)   NOT NULL,
+    Company_id            VARCHAR2(50)   NOT NULL,
+    Company_email         VARCHAR2(100)  NOT NULL,
+    PRIMARY KEY (Vehicle_id, Vehicle_license_plate, Company_id, Company_email),
+    FOREIGN KEY (Vehicle_id, Vehicle_license_plate) REFERENCES VEHICLE(Vehicle_id, Vehicle_license_plate),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email)
+);
+
+CREATE TABLE COMPANY_ORDER_ITEM (
+    Company_id         VARCHAR2(50)   NOT NULL,
+    Company_email      VARCHAR2(100)  NOT NULL,
+    Orderitem_id       VARCHAR2(50)   NOT NULL,
+    Orderitem_batch_id VARCHAR2(50)   NOT NULL,
+    PRIMARY KEY (Company_id, Company_email, Orderitem_id, Orderitem_batch_id),
+    FOREIGN KEY (Company_id, Company_email) REFERENCES COMPANY(Company_id, Company_email),
+    FOREIGN KEY (Orderitem_id, Orderitem_batch_id) REFERENCES ORDER_ITEM(Orderitem_id, Orderitem_batch_id)
+);
+
+CREATE TABLE ORDER_PACKAGING (
+    Order_id           VARCHAR2(50)  NOT NULL,
+    Order_ref_code     VARCHAR2(50)  NOT NULL,
+    Packaging_id       VARCHAR2(50)  NOT NULL,
+    Packaging_batch_id VARCHAR2(50)  NOT NULL,
+    PRIMARY KEY (Order_id, Order_ref_code, Packaging_id, Packaging_batch_id),
+    FOREIGN KEY (Order_id, Order_ref_code) REFERENCES "ORDER"(Order_id, Order_ref_code),
+    FOREIGN KEY (Packaging_id, Packaging_batch_id) REFERENCES PACKAGING(Packaging_id, Packaging_batch_id)
+);
+
+CREATE TABLE PACKAGING_PAYMENT (
+    Packaging_id       VARCHAR2(50)  NOT NULL,
+    Packaging_batch_id VARCHAR2(50)  NOT NULL,
+    Payment_id         VARCHAR2(50)  NOT NULL,
+    Payment_ref_no     VARCHAR2(50)  NOT NULL,
+    PRIMARY KEY (Packaging_id, Packaging_batch_id, Payment_id, Payment_ref_no),
+    FOREIGN KEY (Packaging_id, Packaging_batch_id) REFERENCES PACKAGING(Packaging_id, Packaging_batch_id),
+    FOREIGN KEY (Payment_id, Payment_ref_no) REFERENCES PAYMENT(Payment_id, Payment_ref_no)
+);
+
+CREATE TABLE PAYMENT_STOCK_ADJUST_RECORD (
+    Payment_id         VARCHAR2(50)  NOT NULL,
+    Payment_ref_no     VARCHAR2(50)  NOT NULL,
+    Adjustment_id      VARCHAR2(50) NOT NULL,
+    Adjustment_code    VARCHAR2(50) NOT NULL,
+    PRIMARY KEY (Payment_id, Payment_ref_no, Adjustment_id, Adjustment_code),
+    FOREIGN KEY (Payment_id, Payment_ref_no) REFERENCES PAYMENT(Payment_id, Payment_ref_no),
+    FOREIGN KEY (Adjustment_id, Adjustment_code) REFERENCES STOCK_ADJUSTMENT_RECORD(Adjustment_id, Adjustment_code)
+);
+
+CREATE TABLE ORDER_PRODUCT (
+    Order_id       VARCHAR2(50)  NOT NULL,
+    Order_ref_code VARCHAR2(50)  NOT NULL,
+    Product_id     VARCHAR2(50)   NOT NULL,
+    Product_name   VARCHAR2(100)  NOT NULL,
+    PRIMARY KEY (Order_id, Order_ref_code, Product_id, Product_name),
+    FOREIGN KEY (Order_id, Order_ref_code) REFERENCES "ORDER"(Order_id, Order_ref_code),
+    FOREIGN KEY (Product_id, Product_name) REFERENCES PRODUCT(Product_id, Product_name)
+);
+
+CREATE TABLE RETURN_PAYMENT (
+    Return_id      VARCHAR2(50) NOT NULL,
+    Return_date    DATE NOT NULL,
+    Payment_id     VARCHAR2(50) NOT NULL,
+    Payment_ref_no VARCHAR2(50) NOT NULL,
+    PRIMARY KEY (Return_id, Return_date, Payment_id, Payment_ref_no),
+    FOREIGN KEY (Return_id, Return_date) REFERENCES "RETURN"(Return_id, Return_date),
+    FOREIGN KEY (Payment_id, Payment_ref_no) REFERENCES PAYMENT(Payment_id, Payment_ref_no)
+);

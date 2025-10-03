@@ -1,0 +1,25 @@
+SET PAGESIZE 50000
+SET LINESIZE 1000
+SET TRIMSPOOL ON
+SET HEADING ON
+SET FEEDBACK OFF
+
+SELECT 
+    ATT.Attendance_id, ATT.Attendance_qr_code,
+    LVR.Leave_id, LVR.Leave_date,
+    PAY.Payslip_id, PAY.Payslip_EPF_no,
+    TASK.Task_id, TASK.Task_name,
+    RET.Return_id, RET.Return_status,
+    EMP.Employee_id, EMP.Employee_full_name
+FROM ATTENDANCE ATT
+JOIN PAYSLIP PAY ON ATT.Employee_id = PAY.Employee_id AND ATT.Employee_ic = PAY.Employee_ic
+JOIN EMPLOYEE EMP ON ATT.Employee_id = EMP.Employee_id AND ATT.Employee_ic = EMP.Employee_ic
+JOIN EMPLOYEE_LEAVE_RECORD LVR ON EMP.Employee_id = LVR.Employee_id AND EMP.Employee_ic = LVR.Employee_ic
+JOIN EMPLOYEE_RETURN ER ON EMP.Employee_id = ER.Employee_id AND EMP.Employee_ic = ER.Employee_ic
+JOIN "RETURN" RET ON ER.Return_id = RET.Return_id AND ER.Return_date = RET.Return_date
+JOIN EMPLOYEE_E_TASK_ASSIGNMENT EET ON EMP.Employee_id = EET.Employee_id AND EMP.Employee_ic = EET.Employee_ic
+JOIN EMPLOYEE_TASK_ASSIGNMENT TASK ON EET.Task_id = TASK.Task_id AND EET.Task_name = TASK.Task_name
+WHERE 
+    ATT.Attendance_status = 'Present' AND
+    LVR.Leave_status = 'Approved' AND
+    RET.Return_status = 'Approved';

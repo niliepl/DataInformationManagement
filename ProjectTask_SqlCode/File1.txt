@@ -1,0 +1,10 @@
+SELECT 
+    s.adjustment_quantity,
+    i.inventory_stock_status
+FROM 
+    STOCK_ADJUSTMENT_RECORD s
+JOIN 
+    INVENTORY i
+ON 
+    s.inventory_id = i.inventory_id
+    AND s.inventory_code = i.inventory_code;

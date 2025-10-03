@@ -1,0 +1,25 @@
+SET PAGESIZE 50000
+SET LINESIZE 1000
+SET TRIMSPOOL ON
+SET HEADING ON
+SET FEEDBACK OFF
+
+SELECT 
+    pr.product_brand,
+    SUM(oi.orderitem_quantity) AS total_quantity
+FROM 
+    "ORDER" o
+JOIN 
+    ORDER_ITEM oi
+    ON o.order_id = oi.order_id AND o.order_ref_code = oi.order_ref_code
+JOIN 
+    PRODUCT pr
+    ON oi.product_id = pr.product_id AND oi.product_name = pr.product_name
+JOIN 
+    PAYMENT p
+    ON o.order_id = p.order_id AND o.order_ref_code = p.order_ref_code
+WHERE 
+    o.order_status = 'Confirmed'
+    AND p.payment_status = 'Paid'
+GROUP BY 
+    pr.product_brand;
