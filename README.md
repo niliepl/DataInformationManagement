@@ -18,7 +18,8 @@ All SQL scripts and queries were written and tested using **Oracle SQL**.
 - Compiled and coordinated softcopy submission and hardcopy report.  
 
 ## 📑 Resources
+- [View Project Task Description](https://github.com/niliepl/DataInformationManagement/tree/main/DIM_Project_TaskDescription)
 - [Download Project SQL](https://github.com/niliepl/DataInformationManagement/tree/main/ProjectTask_SqlCode)  
 - [View Project Report PDF](https://github.com/niliepl/DataInformationManagement/blob/main/Report_BINTANG_NIAGA_GLOBAL_MANAGEMENT_DATABASE.pdf)  
 - [View EERD (Draw.io)](https://app.diagrams.net/#G10M3pjAxswZGYYi3-aulECOTqE3QK3TvT#%7B%22pageId%22%3A%22562lEhEbSIGq-U3N4XOT%22%7D), [View EERD (PDF)](https://github.com/niliepl/DataInformationManagement/blob/main/FinalEERD_DIM.pdf)  
-- [View Project Task Description](https://github.com/niliepl/DataInformationManagement/tree/main/DIM_Project_TaskDescription)
+
